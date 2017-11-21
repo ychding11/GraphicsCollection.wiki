@@ -4,4 +4,7 @@ Welcome to the GraphicsCollection wiki!
 Each Bezier Patch was controlled by 16 control points. I used GPU tessellator hardware to evaluate on quad domain and generate triangle list.  
 # Refrence
 - [ideas of environment mapping](http://web.cse.ohio-state.edu/~wang.3602/courses/cse5542-2013-spring/17-env.pdf)
+- [environment map](http://www.cs.cmu.edu/~462/lectures/EnvMap.pdf)
 - [physics and math of color and microfacet theory on siggraph 2015](http://blog.selfshadow.com/publications/s2015-shading-course/hoffman/s2015_pbs_physics_math_slides.pdf)
+- [high resolution probes](http://gl.ict.usc.edu/Data/HighResProbes/)
+- [paul debevec's page](http://www.pauldebevec.com/)
