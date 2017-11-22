@@ -2,6 +2,17 @@ Welcome to the GraphicsCollection wiki!
 # Utah-teapot tessellation
 [Utah-teapot](https://en.wikipedia.org/wiki/Utah_teapot) was created in 1975 by early computer graphics researcher Martin Newell, a member of the pioneering graphics program at the University of Utah. In this demo is composed of 32 Bezier Patch.
 Each Bezier Patch was controlled by 16 control points. I used GPU tessellator hardware to evaluate on quad domain and generate triangle list.  
+
+# Coding issue
+
+    HRESULT DirectX::CreateWICTextureFromFile( ID3D11Device* d3dDevice,
+                                           ID3D11DeviceContext* d3dContext,
+                                           const wchar_t* fileName,
+                                           ID3D11Resource** texture,
+                                           ID3D11ShaderResourceView** textureView,
+                                           size_t maxsize )
+This API does not support HDR format.
+
 # Refrence
 - [ideas of environment mapping](http://web.cse.ohio-state.edu/~wang.3602/courses/cse5542-2013-spring/17-env.pdf)
 - [environment map](http://www.cs.cmu.edu/~462/lectures/EnvMap.pdf)
