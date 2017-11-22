@@ -13,6 +13,10 @@ Each Bezier Patch was controlled by 16 control points. I used GPU tessellator ha
                                            size_t maxsize )
 This API does not support HDR format.
 
+# Tools
+- [CubeMapGen](https://gpuopen.com/archive/gamescgi/cubemapgen/)
+- [HDRShop](http://gl.ict.usc.edu/HDRShop/plugins.php)
+
 # Refrence
 - [ideas of environment mapping](http://web.cse.ohio-state.edu/~wang.3602/courses/cse5542-2013-spring/17-env.pdf)
 - [environment map](http://www.cs.cmu.edu/~462/lectures/EnvMap.pdf)
