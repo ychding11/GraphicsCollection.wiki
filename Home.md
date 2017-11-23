@@ -19,6 +19,7 @@ This API does not support HDR format.
 
 # Questions
 1. discontinuities along the cube face edges in cubemap produces a hard seam artifact. So Why don't use spherical map?
+2. What is the highest format of texture supported by latest GPU hardware, 16-bit/channel? 32-bit/channel?
 
 # Refrence
 - [ideas of environment mapping](http://web.cse.ohio-state.edu/~wang.3602/courses/cse5542-2013-spring/17-env.pdf)
