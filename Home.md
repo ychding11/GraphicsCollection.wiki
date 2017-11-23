@@ -12,7 +12,19 @@ Each Bezier Patch was controlled by 16 control points. I used GPU tessellator ha
                                            ID3D11ShaderResourceView** textureView,
                                            size_t maxsize )
 This API does not support HDR format.
-
+XMMATRIX definition    
+>     union
+>     {
+>         XMVECTOR r[4];
+>         struct
+>         {
+>             float _11, _12, _13, _14;
+>             float _21, _22, _23, _24;
+>             float _31, _32, _33, _34;
+>             float _41, _42, _43, _44;
+>         };
+>         float m[4][4];
+>     };
 # Tools
 - [CubeMapGen](https://gpuopen.com/archive/gamescgi/cubemapgen/)
 - [HDRShop](http://gl.ict.usc.edu/HDRShop/plugins.php)
