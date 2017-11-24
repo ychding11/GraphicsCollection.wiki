@@ -40,3 +40,4 @@ XMMATRIX definition
 - [high resolution probes](http://gl.ict.usc.edu/Data/HighResProbes/)
 - [paul debevec's page](http://www.pauldebevec.com/)
 - [microsoft's sample about HDR](https://msdn.microsoft.com/en-us/library/windows/desktop/bb153294(v=vs.85).aspx)
+- [arcball](https://braintrekking.wordpress.com/2012/08/21/tutorial-of-arcball-without-quaternions/)
