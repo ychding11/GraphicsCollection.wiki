@@ -4,7 +4,7 @@ Welcome to the GraphicsCollection wiki!
 Each Bezier Patch was controlled by 16 control points. I used GPU tessellator hardware to evaluate on quad domain and generate triangle list.  
 
 # Coding issue
-
+## Data type
     HRESULT DirectX::CreateWICTextureFromFile( ID3D11Device* d3dDevice,
                                            ID3D11DeviceContext* d3dContext,
                                            const wchar_t* fileName,
@@ -25,6 +25,10 @@ XMMATRIX definition
 >         };
 >         float m[4][4];
 >     };
+
+HLSL's keyword *row_major* and *column_major* dertermines how to intepret the fetched data in 
+constant register. *column_major* is the default option for matrix in hlsl.
+
 # Tools
 - [CubeMapGen](https://gpuopen.com/archive/gamescgi/cubemapgen/)
 - [HDRShop](http://gl.ict.usc.edu/HDRShop/plugins.php)
