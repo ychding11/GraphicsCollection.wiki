@@ -45,4 +45,5 @@ constant register. *column_major* is the default option for matrix in hlsl.
 - [paul debevec's page](http://www.pauldebevec.com/)
 - [microsoft's sample about HDR](https://msdn.microsoft.com/en-us/library/windows/desktop/bb153294(v=vs.85).aspx)
 - [arcball](https://braintrekking.wordpress.com/2012/08/21/tutorial-of-arcball-without-quaternions/)
-- [GPU Programming](http://cis565-fall-2014.github.io/studentwork.html)
+- [GPU Programming Course](http://cis565-fall-2014.github.io/studentwork.html)
+- [Phong Shading](http://www.cs.princeton.edu/~andyz/basicshading)
