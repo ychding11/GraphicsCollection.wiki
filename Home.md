@@ -52,3 +52,4 @@ parameters for Phong Shading Model
 - [arcball](https://braintrekking.wordpress.com/2012/08/21/tutorial-of-arcball-without-quaternions/)
 - [GPU Programming Course](http://cis565-fall-2014.github.io/studentwork.html)
 - [Phong Shading](http://www.cs.princeton.edu/~andyz/basicshading)
+- [Phong Model wiki](https://en.wikipedia.org/wiki/Phong_reflection_model)
