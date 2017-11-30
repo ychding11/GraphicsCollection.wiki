@@ -33,10 +33,6 @@ constant register. *column_major* is the default option for matrix in hlsl.
 - [CubeMapGen](https://gpuopen.com/archive/gamescgi/cubemapgen/)
 - [HDRShop](http://gl.ict.usc.edu/HDRShop/plugins.php)
 
-# Questions
-1. discontinuities along the cube face edges in cubemap produces a hard seam artifact. So Why don't use spherical map?
-2. What is the highest format of texture supported by latest GPU hardware, 16-bit/channel? 32-bit/channel?
-
 # Shading Model
 ## Phong Reflection Model
 **phong reflection model formula:**     
@@ -50,6 +46,10 @@ parameters for Phong Shading Model
 ### Refrence
 - [Phong Shading Demo](http://www.cs.princeton.edu/~andyz/basicshading)
 - [Phong Reflection Model on wikipedia](https://en.wikipedia.org/wiki/Phong_reflection_model)
+
+# Questions
+1. discontinuities along the cube face edges in cubemap produces a hard seam artifact. So Why don't use spherical map?
+2. What is the highest format of texture supported by latest GPU hardware, 16-bit/channel? 32-bit/channel?
 
 # Refrence
 - [ideas of environment mapping](http://web.cse.ohio-state.edu/~wang.3602/courses/cse5542-2013-spring/17-env.pdf)
