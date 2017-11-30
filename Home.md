@@ -3,6 +3,10 @@ Welcome to the GraphicsCollection wiki!
 [Utah-teapot](https://en.wikipedia.org/wiki/Utah_teapot) was created in 1975 by early computer graphics researcher Martin Newell, a member of the pioneering graphics program at the University of Utah. In this demo is composed of 32 Bezier Patch.
 Each Bezier Patch was controlled by 16 control points. I used GPU tessellator hardware to evaluate on quad domain and generate triangle list.  
 
+## Tessellate Bezier Patch
+
+![tessellate bezier patch](https://github.com/ychding11/GraphicsCollection/blob/master/demo/tesselate-bezeir-surface.png)
+
 # DirectXMath 
 ## Data type
     HRESULT DirectX::CreateWICTextureFromFile( ID3D11Device* d3dDevice,
@@ -29,7 +33,7 @@ XMMATRIX definition
 HLSL's keyword *row_major* and *column_major* dertermines how to intepret the fetched data in 
 constant register. *column_major* is the default option for matrix in hlsl.
 
-# Tools
+# Tools for environment map
 - [CubeMapGen](https://gpuopen.com/archive/gamescgi/cubemapgen/)
 - [HDRShop](http://gl.ict.usc.edu/HDRShop/plugins.php)
 
