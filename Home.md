@@ -67,3 +67,6 @@ parameters for Phong Shading Model
 - [Phong Shading](http://www.cs.princeton.edu/~andyz/basicshading)
 - [Phong Model wiki](https://en.wikipedia.org/wiki/Phong_reflection_model)
 - [How to generate torus mesh](http://paulbourke.net/geometry/torus/)
+- [Microfacet Models for Refraction through Rough Surfaces](https://www.cs.cornell.edu/~srm/publications/EGSR07-btdf.pdf)
+- [sampling-microfacet-brdf](https://agraphicsguy.wordpress.com/2015/11/01/sampling-microfacet-brdf/)
+
