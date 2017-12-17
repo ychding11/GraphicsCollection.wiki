@@ -70,4 +70,5 @@ parameters for Phong Shading Model
 - [Microfacet Models for Refraction through Rough Surfaces](https://www.cs.cornell.edu/~srm/publications/EGSR07-btdf.pdf)
 - [sampling-microfacet-brdf](https://agraphicsguy.wordpress.com/2015/11/01/sampling-microfacet-brdf/)
 - [WebGL Debugging wiki](https://www.khronos.org/webgl/wiki/Debugging)
+- [How WebGL Works](https://webglfundamentals.org/webgl/lessons/webgl-how-it-works.html)
 
