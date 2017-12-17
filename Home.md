@@ -71,4 +71,5 @@ parameters for Phong Shading Model
 - [sampling-microfacet-brdf](https://agraphicsguy.wordpress.com/2015/11/01/sampling-microfacet-brdf/)
 - [WebGL Debugging wiki](https://www.khronos.org/webgl/wiki/Debugging)
 - [How WebGL Works](https://webglfundamentals.org/webgl/lessons/webgl-how-it-works.html)
+- [Stackoverflow disscussion about how webgl works](https://stackoverflow.com/questions/7328472/how-webgl-works)
 
