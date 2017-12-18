@@ -72,4 +72,5 @@ parameters for Phong Shading Model
 - [WebGL Debugging wiki](https://www.khronos.org/webgl/wiki/Debugging)
 - [How WebGL Works](https://webglfundamentals.org/webgl/lessons/webgl-how-it-works.html)
 - [Stackoverflow disscussion about how webgl works](https://stackoverflow.com/questions/7328472/how-webgl-works)
+- [WebGL Water Shader](https://github.com/heguanyu/WebGLWaterShader)
 
