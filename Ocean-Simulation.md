@@ -8,4 +8,5 @@ Ocean Simulation techniques can be classified into two main categories:
 
 # Reference
 - [fft-ocean on github](https://github.com/jbouny/fft-ocean)
+- [projected grid ocean shader](http://habib.wikidot.com/projected-grid-ocean-shader-full-html-version)
 
