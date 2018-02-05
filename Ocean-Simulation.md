@@ -6,6 +6,15 @@ Ocean Simulation techniques can be classified into two main categories:
 * hybrid the two    
 2. physically-based methods relying on NSE
 
+# Parameters and Control
+
++ F1:  increase ocean mesh 
++ F2:  decrease ocean mesh
++ Tab: switch between wireframe mode and solid mode
++ F3:  switch between render camera and obeserver camera
++ F4:  switch primitive topology between point and triangle list.
++ F6:  switch between GPU transform and CPU transform 
+
 # Reference
 - [fft-ocean on github](https://github.com/jbouny/fft-ocean)
 - [projected grid ocean shader](http://habib.wikidot.com/projected-grid-ocean-shader-full-html-version)
