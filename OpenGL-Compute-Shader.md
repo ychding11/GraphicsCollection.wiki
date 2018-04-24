@@ -3,5 +3,6 @@
 - [youtube demo](https://www.youtube.com/watch?v=ycSOnGzbNO4)
 - [OpenGL Particle System](https://github.com/MauriceGit/Partikel_accelleration_on_GPU)
 
-## Spec
+## Specs & Courses
 - [GLSLangSpec.4.50 pdf](https://www.khronos.org/registry/OpenGL/specs/gl/GLSLangSpec.4.50.pdf)
+- [How to Use ComputeShader in OpenGL@OSU](https://www.khronos.org/assets/uploads/developers/library/2014-siggraph-bof/KITE-BOF_Aug14.pdf)
