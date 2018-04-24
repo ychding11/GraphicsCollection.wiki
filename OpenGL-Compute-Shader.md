@@ -1,3 +1,6 @@
+## How-to
+- [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
+
 ## Demo
 - [OpenGL_Raytracing@github](https://github.com/StanEpp/OpenGL_Raytracing)
 - [youtube demo](https://www.youtube.com/watch?v=ycSOnGzbNO4)
