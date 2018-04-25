@@ -6,6 +6,10 @@
   > All or part of the data store of a buffer object may be mapped into the client’s address space 
 - void MemoryBarrier( bitfield barriers )
   > defines a barrier ordering the memory transactions issued prior to the command relative to those issued after the barrier. Memory transactions performed by shaders are considered to be issued by the rendering command that triggered the execution of the shader.
+- work group    
+  > A work group is a collection of shader invocations that execute the same code, potentially in parallel. An invocation within a work group may:
+  > - share data with other members of the same work group through shared variables 
+  > - issue memory and control barriers to synchronize with other members of the same work group.
 
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
