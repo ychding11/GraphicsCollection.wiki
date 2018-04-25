@@ -1,5 +1,6 @@
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
+- [command-that-can-show-opengl-version](https://askubuntu.com/questions/47062/what-is-terminal-command-that-can-show-opengl-version)
 
 ## Demo
 - [OpenGL_Raytracing@github](https://github.com/StanEpp/OpenGL_Raytracing)
