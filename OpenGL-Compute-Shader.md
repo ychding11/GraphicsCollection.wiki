@@ -1,6 +1,10 @@
 ## Notes
-- GL_ARRAY_BUFFER : Vertex attributes <sup>77/784, glspec44.core.pdf</sup>
+- GL_ARRAY_BUFFER : Vertex attributes <sup>55, 77/784, glspec44.core.pdf</sup>
+- GL_SHADER_STORAGE_BUFFER : Read-write storage for shaders <sup>55, 77/784, glspec44.core.pdf</sup>
 - GL_STATIC_DRAW : data store's performance hit of buffer objects<sup>62, 84/784, glspec44.core.pdf</sup>
+- MapBufferRange <sup>65, 87/784, glspec44.core.pdf</sup>
+  > All or part of the data store of a buffer object may be mapped into the client’s address space 
+
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
 - [command-that-can-show-opengl-version](https://askubuntu.com/questions/47062/what-is-terminal-command-that-can-show-opengl-version)
