@@ -10,6 +10,8 @@
   > A work group is a collection of shader invocations that execute the same code, potentially in parallel. An invocation within a work group may:
   > - share data with other members of the same work group through shared variables 
   > - issue memory and control barriers to synchronize with other members of the same work group.
+- GLSL Preprocessor <sup>18/213, GLSLangSpec.4.50.pdf</sup>
+  > There is a preprocessor that processes the source strings as part of the compilation process. Except as noted below, it behaves as the C++ standard preprocessor.
 
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
