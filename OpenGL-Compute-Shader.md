@@ -10,6 +10,12 @@
   > A work group is a collection of shader invocations that execute the same code, potentially in parallel. An invocation within a work group may:
   > - share data with other members of the same work group through shared variables 
   > - issue memory and control barriers to synchronize with other members of the same work group.
+- `void DispatchCompute( uint num groups x, uint num groups y, uint num groups z )`<sup>491, 513/784, glspec44.core.pdf</sup>
+   - num groups x, num groups y and num groups z specify the number of local work groups that will be dispatched in the X, Y and Z dimensions
+   - The built-in vector variable `gl_NumWorkGroups` will be initialized with the contents of the num groups x, num groups y and num groups z parameters
+   - The `local work size` in each dimension are specified at compile time using an `input layout qualifier` in one or more of the compute shaders attached to the program.
+---
+
 - GLSL Preprocessor <sup>18/213, GLSLangSpec.4.50.pdf</sup>
   > There is a preprocessor that processes the source strings as part of the compilation process. Except as noted below, it behaves as the C++ standard preprocessor.
 - comments <sup>24/213, GLSLangSpec.4.50.pdf</sup>
