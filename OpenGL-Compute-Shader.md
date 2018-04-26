@@ -45,12 +45,24 @@
     > - Opaque variables cannot be assigned to.
     > - Opaque variables cannot be declared with an initializer.
   - Sampler & Image & Atomic Counter are Opaque Types <sup>38/213, GLSLangSpec.4.50.pdf</sup>
+  - structure <sup>40/213, GLSLangSpec.4.50.pdf</sup>
+    > - Structures must have at least one member declaration.
+    > - Member declarators may contain precision qualifiers, but use of any other qualifier results in a compile error.
+    > - Member types must be already defined , there are no forward references.
+    > - A member declaration contains an initializer results in compile error.
+    > - Member declarators can contain arrays. Such arrays must have a const size specified.
+    > - Each level of structure has its own name space.
+    > - Anonymous structures are not supported.
+    > - Embedded structure definitions are not supported.
+    > - Structures can be initialized at declaration time using constructors.
+    - What is `difference between constuctor and initializer` ?
 
 - Scoping <sup>47/213, GLSLangSpec.4.50.pdf</sup>
   > - The scope of a variable is determined by where it is declared. 
   > - If it is declared outside all function definitions, it has **global scope**, starts from where it is declared and persists to the end of the shader it is declared in.
   > - A function's parameter declarations and body together form a single scope nested in the global scope.
   > - **if statement**’s expression **does NOT** allow new variables to be declared, hence does not form a new scope.
+  > - The body of a do-while loop introduces a new scope lasting only between the do and while (not including the while test expression)
 
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
