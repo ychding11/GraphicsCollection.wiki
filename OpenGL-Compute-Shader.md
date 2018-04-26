@@ -30,6 +30,9 @@
   > - The GLSL is type safe. There are some **implicit conversions** between types.
   > - There are **NO** pointer types.
   > - Signed Integer Opaque Types,Unsigned Integer Opaque Types,Floating-Point Opaque Types,Transparent types.
+  - How to define **Floating-point constants** <sup>37/213, GLSLangSpec.4.50.pdf</sup>
+    > - When the suffix "lf" or "LF" is present, the literal has type double. Otherwise, the literal has type float.
+    > - A leading unary minus sign (-) is interpreted as a unary operator and is not part of the floating-point constant.
 
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
