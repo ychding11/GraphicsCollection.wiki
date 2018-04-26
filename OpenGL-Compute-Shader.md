@@ -58,8 +58,10 @@
     - What is `difference between constuctor and initializer` ?
   - Array <sup>40/213, GLSLangSpec.4.50.pdf</sup>
     > - Variables of the same type can be aggregated into arrays by declaring a name followed by brackets ([]) enclosing an **optional size**. When an size is specified, it must be an integral constant expression greater than zero.
-    > - The size of any array must be declared before passing it as an argument to a function.
-    - Many other stuffs need to read.
+    > - The size of any array must be declared before passing it as an argument to a function.    
+    > `vec4[2] a[3]; // size-3 array of size-2 array of vec4`    
+    > `vec4[3][2] a; // size-3 array of size-2 array of vec4`    
+    - Many other exaples need to read <sup>42/213, GLSLangSpec.4.50.pdf</sup>.
 
 - Scoping <sup>47/213, GLSLangSpec.4.50.pdf</sup>
   > - The scope of a variable is determined by where it is declared. 
