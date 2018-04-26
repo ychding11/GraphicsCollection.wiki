@@ -28,6 +28,8 @@
   > - There are no default types. All variable and function declarations must have a type and qualifiers(optional).
   > - User-defined types may be defined using **struct**.
   > - The GLSL is type safe. There are some **implicit conversions** between types.
+  > - There are **NO** pointer types.
+  > - Signed Integer Opaque Types,Unsigned Integer Opaque Types,Floating-Point Opaque Types,Transparent types.
 
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
