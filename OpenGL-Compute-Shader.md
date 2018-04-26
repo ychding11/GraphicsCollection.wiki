@@ -62,6 +62,9 @@
     > `vec4[2] a[3]; // size-3 array of size-2 array of vec4`    
     > `vec4[3][2] a; // size-3 array of size-2 array of vec4`    
     - Many other exaples need to read <sup>42/213, GLSLangSpec.4.50.pdf</sup>.
+    > - Arrays know the number of elements they contain. This can be obtained by using the length method.
+    > - The length method cannot be called on an array that has not yet been explicitly sized
+    > - All arrays are inherently homogeneous; made of elements all having the same type and size, with one exception. The exception is a  `shader storage block`  having an unsized array as its last member.
 
 - Scoping <sup>47/213, GLSLangSpec.4.50.pdf</sup>
   > - The scope of a variable is determined by where it is declared. 
