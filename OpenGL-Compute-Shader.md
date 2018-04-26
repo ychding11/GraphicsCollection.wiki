@@ -36,6 +36,15 @@
   - Vector & Mat <sup>37/213, GLSLangSpec.4.50.pdf</sup>
     > - The first number in the type is the number of columns, the second is the number of rows.
     > - Initialization of matrix values is done with constructors in **column-major** order.
+  - Opaque Type <sup>38/213, GLSLangSpec.4.50.pdf</sup>
+    > - The opaque types declare variables that are **handles** to other objects accessed through built-in functions.
+    > - A single opaque type declaration effectively declares two objects, the opaque handle itself and the object handled 
+    > - There is room for both a **storage qualifier** and a **memory qualifier**. 
+    > - The storage qualifier will qualify the opaque handle, the memory qualifier will qualify the object handled
+    > - Opaque variables cannot be treated as l-values; hence cannot be used as `out` or `inout` parameter.
+    > - Opaque variables cannot be assigned to.
+    > - Opaque variables cannot be declared with an initializer.
+
 
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
