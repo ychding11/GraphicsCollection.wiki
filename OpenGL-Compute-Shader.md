@@ -56,6 +56,10 @@
     > - Embedded structure definitions are not supported.
     > - Structures can be initialized at declaration time using constructors.
     - What is `difference between constuctor and initializer` ?
+  - Array <sup>40/213, GLSLangSpec.4.50.pdf</sup>
+    > - Variables of the same type can be aggregated into arrays by declaring a name followed by brackets ([]) enclosing an **optional size**. When an size is specified, it must be an integral constant expression greater than zero.
+    > - The size of any array must be declared before passing it as an argument to a function.
+    - Many other stuffs need to read.
 
 - Scoping <sup>47/213, GLSLangSpec.4.50.pdf</sup>
   > - The scope of a variable is determined by where it is declared. 
