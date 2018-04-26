@@ -33,6 +33,9 @@
   - How to define **Floating-point constants** <sup>37/213, GLSLangSpec.4.50.pdf</sup>
     > - When the suffix "lf" or "LF" is present, the literal has type double. Otherwise, the literal has type float.
     > - A leading unary minus sign (-) is interpreted as a unary operator and is not part of the floating-point constant.
+  - Vector & Mat <sup>37/213, GLSLangSpec.4.50.pdf</sup>
+    > - The first number in the type is the number of columns, the second is the number of rows.
+    > - Initialization of matrix values is done with constructors in **column-major** order.
 
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
