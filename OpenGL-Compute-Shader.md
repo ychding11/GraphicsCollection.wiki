@@ -65,6 +65,19 @@
     > - Arrays know the number of elements they contain. This can be obtained by using the length method.
     > - The length method cannot be called on an array that has not yet been explicitly sized
     > - All arrays are inherently homogeneous; made of elements all having the same type and size, with one exception. The exception is a  `shader storage block`  having an unsized array as its last member.
+  - Implicit Conversions <sup>44/213, GLSLangSpec.4.50.pdf</sup>
+  - Initializers <sup>45/213, GLSLangSpec.4.50.pdf</sup>
+
+- Compute Shader Inputs <sup>73/213, GLSLangSpec.4.50.pdf</sup>
+  > - The `local_size_x, local_size_y, and local_size_z` qualifiers are used to declare a fixed local group size by the compute shader in the first, second, and third dimension, respectively. The default size in each dimension is 1.
+  > - Example: `layout(local_size_x = 32, local_size_y = 32) in;`
+  - a **compile-time error** results:
+    > - If local group size of the shader in any dimension is greater than the maximum size supported by the implementation for that dimension.
+    > - if such a layout qualifier is declared more than once in the same shader, all those declarations must set the same set of local workgroup sizes and set them to the same values; otherwise a compile-time error results
+  - a **link-time error** results:   
+    > - If multiple compute shaders attached to a single program object declare a fixed local group size, the declarations must be identical;otherwise a link-time error results.
+    > - if a program object contains any compute shaders, at least one must contain an input layout qualifier specifying a fixed local group size for the program, or a link-time error will occur.
+
 
 - Scoping <sup>47/213, GLSLangSpec.4.50.pdf</sup>
   > - The scope of a variable is determined by where it is declared. 
