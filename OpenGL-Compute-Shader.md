@@ -23,6 +23,11 @@
   > Comments are delimited by /* and */, or by // and a new line.
 - Token & keywords & identifier <sup>25/213, GLSLangSpec.4.50.pdf</sup>
 
+- Type & Variable <sup>30/213, GLSLangSpec.4.50.pdf</sup>
+  > - All variables and functions must be **declared before being used**. Variable and function names are identifiers.
+  > - There are no default types. All variable and function declarations must have a type and qualifiers(optional).
+  > - User-defined types may be defined using **struct**.
+  > - The GLSL is type safe. There are some **implicit conversions** between types.
 
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
