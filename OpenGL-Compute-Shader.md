@@ -14,6 +14,7 @@
    - num groups x, num groups y and num groups z specify the number of local work groups that will be dispatched in the X, Y and Z dimensions
    - The built-in vector variable `gl_NumWorkGroups` will be initialized with the contents of the num groups x, num groups y and num groups z parameters
    - The `local work size` in each dimension are specified at compile time using an `input layout qualifier` in one or more of the compute shaders attached to the program.
+   - These parametes can be queried by standard GL commands.
 ---
 
 - GLSL Preprocessor <sup>18/213, GLSLangSpec.4.50.pdf</sup>
