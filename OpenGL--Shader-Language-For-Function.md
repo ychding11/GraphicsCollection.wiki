@@ -3,6 +3,8 @@
   > - Each of the typeN must include a type and can optionally include parameter qualifiers.
   > - Only a precision qualifier is allowed on the return type of a function. 
   > - Formal parameters can have parameter, precision, and memory qualifiers, but no other qualifiers.
+  > - Structures are also allowed as argument types. The return type can also be structure.
+  > - Arrays are allowed as arguments and as the return type. In both cases, the array must be explicitly sized. An array is passed or returned by using just its name, without brackets, and the size of the array must match the size specified in the function's declaration.
   - Function names overload
     > - The same function name can be used for multiple functions, as long as the parameter types differ.
     > - When function calls are resolved, an exact type match for all the arguments is sought.
@@ -28,6 +30,7 @@ argument type to the formal parameter type.
       > - All arguments are evaluated at call time, exactly once, in order, from left to right
       > - Evaluation of an inout parameter results in both a value and an l-value; the value is copied to the formal parameter at call time and the lvalue is used to copy out a value when the function returns.
       > - The order in which output parameters are copied back to the caller is undefined.
+    > - Recursion is not allowed, not even statically.
 
 
 ## Specs & Courses
