@@ -101,6 +101,17 @@
   > - Memory qualifiers are only supported in the declarations of image variables, buffer variables, and shader storage blocks; it is an error to use such qualifiers in any other declarations.
   > - Variables qualified with coherent, volatile, readonly, or writeonly may not be passed to functions whose formal parameters lack such qualifiers.
   - For details, see Memory Qualifiers list <sup>100/213, GLSLangSpec.4.50.pdf</sup>
+  - coherent
+    > - variables declared using the `coherent` qualifier are performed `coherently` with similar accesses from other shader invocations.
+    > - when reading a variable declared as `coherent`, the values returned will reflect the results of previously completed writes performed by other shader invocations. 
+    > - When writing a variable declared as `coherent`, the values written will be reflected in subsequent coherent reads performed by other shader invocations.
+    > - variables declared as coherent are useful for communicating between shader invocations.
+    > - using non-coherent accesses may result in higher performance.
+  - volatile 
+    > - variables declared using the `volatile`qualifier must treat the underlying memory as though it could be read or written at any point during shader execution by some source other than the executing shader invocation.
+    > - When a `volatile ` variable is read, its value must be re-fetched from the underlying memory, **even if the shader invocation performing the read had previously fetched its value from the same memory. **
+    > - When a volatile variable is written, its value must be written to the underlying memory, **even if the compiler can conclusively determine that its value will be overwritten by a subsequent write.**
+    > - variables declared as `volatile `are automatically treated as `coherent`.
 
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
