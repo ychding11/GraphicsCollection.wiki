@@ -14,6 +14,20 @@ argument type to the formal parameter type.
     > - The function main is used as the entry point to a shader executable.
     > - A shader need not contain a function named main, but one shader in a set of shaders linked together to form a single shader executable must, ora link-time error results.
     > - This function takes no arguments, returns no value, and must be declared as a certain type.
+    > - It is a compile-time or link-time error to declare or define a function main with any other parameters or return type.
+  - Function Calling Conventions
+    > - Functions are called by value-return
+    > - This means input arguments are copied into the function at call time, and output arguments are copied back to the caller before function exit.
+    - control what parameters are copied in/out
+      > - in is used as a qualifier to denote a parameter is to be copied in, but not copied out
+      > - out is used as a qualifier to denote a parameter is to be copied out, but not copied in
+      > - inout is used as a qualifier to denote the parameter is to be both copied in and copied out.
+      > - The order in which output parameters are copied back to the caller is undefined.
+      > - A function parameter declared with no such qualifier means the same thing as specifying in
+    - arguments  evaluate 
+      > - All arguments are evaluated at call time, exactly once, in order, from left to right
+      > - Evaluation of an inout parameter results in both a value and an l-value; the value is copied to the formal parameter at call time and the lvalue is used to copy out a value when the function returns.
+      > - The order in which output parameters are copied back to the caller is undefined.
 
 
 ## Specs & Courses
