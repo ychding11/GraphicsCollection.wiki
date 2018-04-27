@@ -112,6 +112,12 @@
     > - When a `volatile ` variable is read, its value must be re-fetched from the underlying memory, **even if the shader invocation performing the read had previously fetched its value from the same memory. **
     > - When a volatile variable is written, its value must be written to the underlying memory, **even if the compiler can conclusively determine that its value will be overwritten by a subsequent write.**
     > - variables declared as `volatile `are automatically treated as `coherent`.
+  - restrict 
+    > - Memory accesses to image variables declared using the restrict qualifier may be compiled assuming that the variable used to perform the memory access is the only way to access the underlying memory using the shader stage in question.
+    > - This allows the compiler to coalesce or reorder loads and stores using restrict-qualified image variables in ways that wouldn't be permitted for image variables not so qualified, because the compiler can assume that the underlying image won't be read or written by other code.
+    > - Applications are responsible for ensuring that image memory referenced by variables qualified with restrict will not be referenced using other variables in the same scope.
+  - readonly  <sup>101/213, GLSLangSpec.4.50.pdf</sup>
+  - writeonly <sup>101/213, GLSLangSpec.4.50.pdf</sup>
 
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
