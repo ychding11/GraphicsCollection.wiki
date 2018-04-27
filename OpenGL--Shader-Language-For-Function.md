@@ -1,5 +1,5 @@
 ## Notes
-- Function
+- Function <sup>119/213, GLSLangSpec.4.50.pdf</sup>
   > - Each of the typeN must include a type and can optionally include parameter qualifiers.
   > - Only a precision qualifier is allowed on the return type of a function. 
   > - Formal parameters can have parameter, precision, and memory qualifiers, but no other qualifiers.
@@ -17,7 +17,7 @@ argument type to the formal parameter type.
     > - A shader need not contain a function named main, but one shader in a set of shaders linked together to form a single shader executable must, ora link-time error results.
     > - This function takes no arguments, returns no value, and must be declared as a certain type.
     > - It is a compile-time or link-time error to declare or define a function main with any other parameters or return type.
-  - Function Calling Conventions
+  - Function Calling Conventions <sup>122/213, GLSLangSpec.4.50.pdf</sup>
     > - Functions are called by value-return
     > - This means input arguments are copied into the function at call time, and output arguments are copied back to the caller before function exit.
     - control what parameters are copied in/out
