@@ -97,6 +97,11 @@
     > - The const qualifier can be used with any of the `non-void transparent basic` data types, as well as with `structures and arrays` of these. 
     > - they must be initialized when declared.
 
+- Memory Qualifiers <sup>99/213, GLSLangSpec.4.50.pdf</sup>
+  > - Memory qualifiers are only supported in the declarations of image variables, buffer variables, and shader storage blocks; it is an error to use such qualifiers in any other declarations.
+  > - Variables qualified with coherent, volatile, readonly, or writeonly may not be passed to functions whose formal parameters lack such qualifiers.
+  - For details, see Memory Qualifiers list <sup>100/213, GLSLangSpec.4.50.pdf</sup>
+
 ## How-to
 - [Install Mesa 17.2 on Ubuntu](https://www.omgubuntu.co.uk/2017/11/install-mesa-17-2-ubuntu)
 - [command-that-can-show-opengl-version](https://askubuntu.com/questions/47062/what-is-terminal-command-that-can-show-opengl-version)
