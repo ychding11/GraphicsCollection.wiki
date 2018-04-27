@@ -71,6 +71,7 @@
     > - The assignment-expression is a normal expression except that a comma ( , ) outside parentheses is interpreted as the end of the initializer, not as the sequence operator.
     > - An assignment-expression in an initializer must be either the same type as the object it initializes or be a type that can be converted to the object's type according to section 4.1.10 "Implicit Conversions".
     > - an element in an initializer list can be a constructor.
+    > - For examples, see page <sup>46/213, GLSLangSpec.4.50.pdf</sup>
 
 - Compute Shader Inputs <sup>73/213, GLSLangSpec.4.50.pdf</sup>
   > - The `local_size_x, local_size_y, and local_size_z` qualifiers are used to declare a fixed local group size by the compute shader in the first, second, and third dimension, respectively. The default size in each dimension is 1.
