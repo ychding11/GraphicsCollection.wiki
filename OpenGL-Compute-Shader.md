@@ -67,6 +67,10 @@
     > - All arrays are inherently homogeneous; made of elements all having the same type and size, with one exception. The exception is a  `shader storage block`  having an unsized array as its last member.
   - Implicit Conversions <sup>44/213, GLSLangSpec.4.50.pdf</sup>
   - Initializers <sup>45/213, GLSLangSpec.4.50.pdf</sup>
+    > The initializer is either an assignment-expression or a list of initializers enclosed in curly braces.    
+    > - The assignment-expression is a normal expression except that a comma ( , ) outside parentheses is interpreted as the end of the initializer, not as the sequence operator.
+    > - An assignment-expression in an initializer must be either the same type as the object it initializes or be a type that can be converted to the object's type according to section 4.1.10 "Implicit Conversions".
+    > - an element in an initializer list can be a constructor.
 
 - Compute Shader Inputs <sup>73/213, GLSLangSpec.4.50.pdf</sup>
   > - The `local_size_x, local_size_y, and local_size_z` qualifiers are used to declare a fixed local group size by the compute shader in the first, second, and third dimension, respectively. The default size in each dimension is 1.
