@@ -9,7 +9,11 @@
     > - Mismatched types on input parameters (in or inout or default) must have a conversion from the calling
 argument type to the formal parameter type.
     > - Mismatched types on output parameters (out or inout) must have a conversion from the formal parameter type to the calling argument type.
-    > - How to determine which match is best. 
+    > - How to determine which match is best. <sup>121/213,GLSLangSpec.4.50 pdf</sup>
+  - function **main**
+    > - The function main is used as the entry point to a shader executable.
+    > - A shader need not contain a function named main, but one shader in a set of shaders linked together to form a single shader executable must, ora link-time error results.
+    > - This function takes no arguments, returns no value, and must be declared as a certain type.
 
 
 ## Specs & Courses
