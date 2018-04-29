@@ -13,3 +13,12 @@
   > - If there is a **single scalar parameter** to a **vector constructor**, it is used to initialize all components of the constructed vector to that scalar’s value.
   > - If there is a single scalar parameter to a matrix constructor, it is used to initialize all the components on the matrix’s diagonal, with the remaining components initialized to 0.0.
   > - If a matrix is constructed from a matrix, then each component (column i, row j) in the result that has a corresponding component (column i, row j) in the argument will be initialized from there.
+
+- Vector & Matrix components  <sup>110/213, GLSLangSpec.4.50.pdf</sup>
+  > - The component selection syntax allows multiple components to be selected by appending their names. `v4.rgba;`
+  > - The order of the components can be different to swizzle them, or replicated as right value. `vec4 swiz= pos.wzyx;`
+  > - To form an l-value, swizzling must be applied to an l-value of vector or scalar type, **contain no duplicate components**, and it results in an l-value of scalar or vector type, depending on number of components specified.
+  > - Array subscripting syntax can also be applied to vectors (but not to scalars) to provide numeric indexing.
+  > - The length method may be applied to vectors (but not scalars). The result is the number of components in the vector.
+  > - The length method may be applied to matrices. The result is the number of columns of the matrix.
+  > - The components of a matrix can be accessed using **array subscripting** syntax. Applying a single subscript to a matrix treats the matrix as **an array of column vectors**, and selects a single column, whose type is a vector of the same size as the matrix. The leftmost column is column 0.
