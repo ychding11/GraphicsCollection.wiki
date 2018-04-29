@@ -1,7 +1,7 @@
 
 - There is no address-of operator nor a dereference operator. There is no typecast operator
 - Constructor 
-  > see Examples 
+  > see Examples <sup>104/213, GLSLangSpec.4.50.pdf</sup>
   > - Constructors use the function call syntax, where the function name is a type, and the call makes an object of that type.
   > - Constructors can be used to request a data type conversion to change from one scalar type to another scalar type, or to build larger types out of smaller types, or to reduce a larger type to a smaller type.
   > - When constructors are used to convert any floating-point type to an integer type, the fractional part of the floating-point value is dropped. 
@@ -9,7 +9,7 @@
   > - When a constructor is used to convert any integer or floating-point type to a bool, 0 and 0.0 are converted to false, and non-zero values are converted to true.
   > - Scalar constructors with non-scalar parameters can be used to take the first element from a non-scalar.
   
-- Vector & Matrix Constructor
+- Vector & Matrix Constructor  <sup>105/213, GLSLangSpec.4.50.pdf</sup>
   > - If there is a **single scalar parameter** to a **vector constructor**, it is used to initialize all components of the constructed vector to that scalar’s value.
   > - If there is a single scalar parameter to a matrix constructor, it is used to initialize all the components on the matrix’s diagonal, with the remaining components initialized to 0.0.
   > - If a matrix is constructed from a matrix, then each component (column i, row j) in the result that has a corresponding component (column i, row j) in the argument will be initialized from there.
