@@ -1,4 +1,4 @@
-## Notes
+## Texture Notes
 - Texture Category
   > - Cube maps are special two-dimensional array textures with six layers that represent the faces of a cube.
 - OpenGL Commands <sup>160, 182/784, glspec44.core.pdf</sup>
@@ -12,6 +12,12 @@
 
 - The name space for texture objects is the unsigned integers, with zero reserved by the GL to represent the default texture object.
 - A texture object may be bound to more than one texture unit simultaneously. After a texture object is bound, any GL operations on that target object affect any other texture units to which the same texture object is bound.
+
+## Sampler Notes
+- The state necessary for texturing can be divided into two categories
+  > - The first category represents dimensionality and other image parameters.
+  > - The second category represents sampling state.
+  > - A sampler object may be created to encapsulate only the second category of a texture object.
 
 - Texture Image Loads and Stores
   > - The **GL implementation** provides an array of image units numbered beginning with zero, with the total number of image units provided given by the implementation-dependent value.
