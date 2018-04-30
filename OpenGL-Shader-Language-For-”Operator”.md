@@ -22,3 +22,7 @@
   > - The length method may be applied to vectors (but not scalars). The result is the number of components in the vector.
   > - The length method may be applied to matrices. The result is the number of columns of the matrix.
   > - The components of a matrix can be accessed using **array subscripting** syntax. Applying a single subscript to a matrix treats the matrix as **an array of column vectors**, and selects a single column, whose type is a vector of the same size as the matrix. The leftmost column is column 0.
+
+- Structure and Array Operations
+  > - The **equality** operators and **assignment** operator are only allowed if the two operands are same size and type. The operands **cannot** contain any opaque types
+  > - When using the equality operators, two structures are equal if and only if all the members are **component-wise equal**, and **two arrays are equal** if and only if all the elements are element-wise equal.
