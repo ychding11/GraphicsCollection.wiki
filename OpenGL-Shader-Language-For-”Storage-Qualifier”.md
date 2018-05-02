@@ -19,6 +19,13 @@
   > - A block of buffer variables, called a **shader storage** block, is also backed by the application with a buffer object.
 - syntax: `layout-qualifieropt interface-qualifier block-name { member-list } instance-nameopt ;`
 
+## shared variable <sup>59/213, GLSLangSpec.4.50.pdf</sup>
+- The shared qualifier is used to declare global variables that have storage shared between all work items compute shader local work group. 
+- Variables declared as shared may **only be used in compute shaders**.
+- Shared variables are **implicitly coherent**. writes to shared variables from one shader invocation will eventually be seen by other invocations within the same local work group. <sup>59/213, GLSLangSpec.4.50.pdf</sup>
+- **Order of execution** with respect to reads and writes to the same shared variable by different invocations of a shader is **not defined**.
+- In order to **achieve ordering with respect to reads and writes** to shared variables memory barriers must be employed using the barrier() function.
+
 ---
 - The shader source is compiled to SASS using the GLSL compiler and assembled using SASSLib
 - implement extensions to provide more visibility and control.
