@@ -1,3 +1,0 @@
-- The shader source is compiled to SASS using the GLSL compiler and assembled using SASSLib
-- implement extensions to provide more visibility and control.
-- this implementation has caveats and constraints that affect our support for GLSL in Compute Trace Library.
