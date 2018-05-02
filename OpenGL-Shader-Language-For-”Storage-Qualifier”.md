@@ -26,6 +26,11 @@
 - **Order of execution** with respect to reads and writes to the same shared variable by different invocations of a shader is **not defined**.
 - In order to **achieve ordering with respect to reads and writes** to shared variables memory barriers must be employed using the barrier() function.
 
+## buffer variable <sup>59/213, GLSLangSpec.4.50.pdf</sup>
+- The buffer qualifier is used to declare **global variables** whose values are stored in the data store of a **buffer object** bound through the OpenGL API. 
+- Buffer variable memory reads and writes within a single shader invocation are processed in order. However, the order of reads and writes performed in one invocation relative to those performed by another invocation is largely undefined.
+- Buffer variables may be qualified with memory qualifiers affecting how the underlying memory is accessed.
+
 ---
 - The shader source is compiled to SASS using the GLSL compiler and assembled using SASSLib
 - implement extensions to provide more visibility and control.
