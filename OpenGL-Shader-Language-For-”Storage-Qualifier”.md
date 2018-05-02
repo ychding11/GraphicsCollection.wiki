@@ -31,6 +31,18 @@
 - Buffer variable memory reads and writes within a single shader invocation are processed in order. However, the order of reads and writes performed in one invocation relative to those performed by another invocation is largely undefined.
 - Buffer variables may be qualified with memory qualifiers affecting how the underlying memory is accessed.
 
+## uniform variable <sup>56/213, GLSLangSpec.4.50.pdf</sup>
+- The uniform qualifier is used to declare **global variables** whose values are the same across the entire
+primitive being processed.
+- All uniform variables are **read-only** and are initialized externally either at **link time** or **through the API**. 
+- The **link-time initial value** is either the value of the variable's initializer, if present, or 0 if no initializer is present. 
+- Opaque types **cannot have** initializers, or a compile-time error results.
+- The uniform qualifier can be used with any of the basic data types, or when declaring a variable whose type is a structure, or an array of any of these.
+
+- There is an **implementation dependent limit** on the amount of storage for uniforms that can be used for each type of shader and if this is exceeded it will cause a compile-time or link-time error.
+- The number of **user-defined uniform variables** and the number of **built-in uniform variables** that are used within a shader are added together to determine whether available uniform storage has been exceeded.
+- If multiple shaders are linked together, then they will share **a single global uniform name space**, including within a language as well as **across languages**.
+
 ---
 - The shader source is compiled to SASS using the GLSL compiler and assembled using SASSLib
 - implement extensions to provide more visibility and control.
