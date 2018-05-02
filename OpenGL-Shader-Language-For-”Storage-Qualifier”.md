@@ -2,6 +2,11 @@
   - see summary list for overview.  **It affects the variable's linkage.**  <sup>50/213, GLSLangSpec.4.50.pdf</sup>
   > - Not all combinations of qualification are allowed.
 
+## input variable <sup>53/213, GLSLangSpec.4.50.pdf</sup>
+- Shader input variables are declared with the storage qualifier **in**. They form the input interface between previous stages of the OpenGL pipeline and the declaring shader.
+- Input variables must be declared at global scope. Values from the previous pipeline stage are copied into input variables at the beginning of shader execution. 
+- It is a compile-time error to write to a variable declared as an input.
+
 ## Default Storage Qualifier
 - If no qualifier is present on a global variable, then the variable has **no linkage** to the application or shaders running on other pipeline stages. 
 - For either global or local **unqualified** variables, the declaration will appear to allocate memory associated with the processor it targets. This variable will provide read/write access to this allocated memory.
