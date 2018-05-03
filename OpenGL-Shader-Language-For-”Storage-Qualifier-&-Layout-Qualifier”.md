@@ -53,6 +53,19 @@ primitive being processed.
 - Its syntax definition <sup>56/213, GLSLangSpec.4.50.pdf</sup>
 - the same **layoutqualifier-name** can occur **multiple times** within a layout qualifier or across multiple layout qualifiers in the same declaration. When the same layout-qualifier-name occurs multiple times, in a single declaration, the **last occurrence** overrides the former occurrence(s).
 
+## Input Layout Qualifier
+- Some input layout qualifiers apply to all shader languages and some apply only to specific languages.
+- All shaders, **except** compute shaders, allow `location` layout qualifiers on input variable declarations, input block declarations, and input block member declarations.
+- variables and block members (but not blocks) additionally allow the `component` layout qualifier.
+- They have different meanings for **vertex shader** and **other type shaders**.
+- Different shader type have different input layout qualifier.
+  > - Additional input layout qualifier identifiers allowed for **tessellation evaluation** shaders.
+  > - Additional layout qualifier identifiers for **geometry shader** inputs include **primitive identifiers** and an **invocation count** identifier.
+  > - Additional fragment layout qualifier identifiers include the following for gl_FragCoord.<sup>72/213, GLSLangSpec.4.50.pdf</sup>
+  > - Layout qualifier identifiers for **compute shader** inputs are the work-group size qualifiers 
+  >   - **local_size_x, local_size_y, and local_size_z** qualifiers are used to declare a fixed local group size by the compute shader.
+  >   - if a program object contains any compute shaders, at least one must contain an input layout qualifier specifying a fixed local group size for the program, or a link-time error will occur.
+
 
 ---
 - The shader source is compiled to SASS using the GLSL compiler and assembled using SASSLib
