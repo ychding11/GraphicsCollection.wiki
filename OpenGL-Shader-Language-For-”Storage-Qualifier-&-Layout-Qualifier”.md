@@ -48,6 +48,12 @@ primitive being processed.
 - The number of **user-defined uniform variables** and the number of **built-in uniform variables** that are used within a shader are added together to determine whether available uniform storage has been exceeded.
 - If multiple shaders are linked together, then they will share **a single global uniform name space**, including within a language as well as **across languages**.
 
+# Layout Qualifier
+- Declarations of layouts can only be made at global scope or block members.
+- Its syntax definition <sup>56/213, GLSLangSpec.4.50.pdf</sup>
+- the same **layoutqualifier-name** can occur **multiple times** within a layout qualifier or across multiple layout qualifiers in the same declaration. When the same layout-qualifier-name occurs multiple times, in a single declaration, the **last occurrence** overrides the former occurrence(s).
+
+
 ---
 - The shader source is compiled to SASS using the GLSL compiler and assembled using SASSLib
 - implement extensions to provide more visibility and control.
