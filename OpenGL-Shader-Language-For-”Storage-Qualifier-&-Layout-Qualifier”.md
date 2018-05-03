@@ -66,6 +66,18 @@ primitive being processed.
   >   - **local_size_x, local_size_y, and local_size_z** qualifiers are used to declare a fixed local group size by the compute shader.
   >   - if a program object contains any compute shaders, at least one must contain an input layout qualifier specifying a fixed local group size for the program, or a link-time error will occur.
 
+## Uniform and Shader Storage Block Layout Qualifiers <sup>83/213, GLSLangSpec.4.50.pdf</sup>
+- Layout qualifiers can be used for **uniform and shader storage blocks**, but not for non-block uniform declarations.
+> shared    
+> packed   
+> std140   
+> std430   
+> row_major   
+> column_major   
+> binding = integer-constant-expression    
+> offset = integer-constant-expression   
+> align = integer-constant-expression   
+
 
 ---
 - The shader source is compiled to SASS using the GLSL compiler and assembled using SASSLib
