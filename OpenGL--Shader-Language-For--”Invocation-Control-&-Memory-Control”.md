@@ -1,5 +1,5 @@
 ## function `barrier()`
-- The shader invocation control function is available only in **tessellation control shaders** and** compute shaders**.
+- The shader invocation control function is available only in **tessellation control shaders** and **compute shaders**.
 - It is used to control the relative execution order of multiple shader invocations.
   > - For **any given** static instance of barrier(), **all invocations** for a single work group must enter it before any will continue beyond it.
 - The function **barrier()** provides a **partially defined** order of execution between shader invocations.
