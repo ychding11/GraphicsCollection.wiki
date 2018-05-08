@@ -42,3 +42,12 @@
 
 - `lvalue op= expression` is equivalent to `lvalue = lvalue op expression`.     
 - Expressions on the **left** of an assignment are evaluated before expressions on the **right** of the assignment.
+
+## Vector and Matrix Operations  <sup>115/213, GLSLangSpec.4.50.pdf</sup>
+- With a few exceptions, operations are component-wise.
+  > operating independently on each component of the vector or matrix
+- The exceptions are:
+  - matrix multiplied by vector
+  - vector multiplied by matrix
+  - matrix multiplied by matrix. 
+- These do not operate component-wise, but perform the correct linear algebraic multiply.
