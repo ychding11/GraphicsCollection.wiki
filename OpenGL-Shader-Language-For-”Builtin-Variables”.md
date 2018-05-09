@@ -13,7 +13,7 @@ before that shader has declared a fixed local group size, using `local_size_x, l
   - The possible values range across the parameters passed into `DispatchCompute`,  from (0, 0, 0) to (gl_NumWorkGroups.x - 1, gl_NumWorkGroups.y - 1, gl_NumWorkGroups.z -1).
 
 - `gl_LocalInvocationID` is a compute-shader input variable containing the three dimensional index of the local work group within the global work group that the current invocation is executing in. 
- - The possible values for this variable range across the local work group size, (0,0,0) to (gl_WorkGroupSize.x - 1, gl_WorkGroupSize.y - 1, gl_WorkGroupSize.z - 1).
+  - The possible values for this variable range across the local work group size, (0,0,0) to (gl_WorkGroupSize.x - 1, gl_WorkGroupSize.y - 1, gl_WorkGroupSize.z - 1).
 
 - `gl_GlobalInvocationID` is a compute shader input variable containing the global index of the current work item. This value uniquely identifies this invocation from all other invocations across all local and global work groups initiated by the current `DispatchCompute `call. 
   - `gl_GlobalInvocationID = gl_WorkGroupID * gl_WorkGroupSize + gl_LocalInvocationID;`
