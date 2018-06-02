@@ -3,3 +3,4 @@ wait for update.
 - [Computational-Graphics-Research@GTC2012](http://on-demand.gputechconf.com/gtc/2012/presentations/S0609-Overview-of-Computational-Graphics-Research-at-NVIDIA.pdf)
 - [cudaraster by Nvidia](https://code.google.com/p/cudaraster/)
 - [Real-Time-Voxel-Based-Global-Illumination@GTC2014](http://on-demand.gputechconf.com/siggraph/2014/presentation/SG4114-Practical-Real-Time-Voxel-Based-Global-Illumination-Current-GPUs.pdf)
+- [infinite-resolution-texute@GTC2016](http://on-demand.gputechconf.com/siggraph/2016/presentation/sig1604-alexander-reshetov-textures-infinite-resolution-image.pdf)
