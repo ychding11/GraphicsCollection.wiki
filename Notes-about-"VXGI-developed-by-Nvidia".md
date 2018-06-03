@@ -12,5 +12,7 @@ According to [basics-of-gpu-voxelization@developer.nvidia.com](https://developer
 
 ## Resources
 - [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization)
+- [vxgi@developer.nvidia.com](https://developer.nvidia.com/vxgi)
+- [shadowworks@developer.nvidia.com](https://developer.nvidia.com/shadowworks)
 - [Voxel Global Illumination@machinezero.github.io](http://machinezero.github.io/)
 - [Voxel-Based-Global-Illumination@GTC2014](http://on-demand.gputechconf.com/siggraph/2014/presentation/SG4114-Practical-Real-Time-Voxel-Based-Global-Illumination-Current-GPUs.pdf)
