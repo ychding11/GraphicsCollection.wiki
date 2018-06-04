@@ -9,3 +9,4 @@
 - [HDR Rendering@2016](http://on-demand.gputechconf.com/siggraph/2016/presentation/sig1611-thomas-true-high-dynamic-range-rendering-displays.pdf)
 - [NVIDIA-GRID-Virtual-GPU@GTC](http://on-demand.gputechconf.com/siggraph/2014/presentation/SG4119-Delivering-High-Performance-Remote-Graphics-NVIDIA-GRID-Virtual-GPU.pdf)
 - [nvidia-opengl-in-2016@GTC2016](http://on-demand.gputechconf.com/siggraph/2016/presentation/sig1609-kilgard-jeffrey-keil-nvidia-opengl-in-2016.pdf)
+- [Open-GPU-4.3@GTC](http://developer.download.nvidia.com/GTC/PDF/GTC2012/PresentationPDF/SS104-Open-GPU-Utility-ToolkitGL.pdf)
