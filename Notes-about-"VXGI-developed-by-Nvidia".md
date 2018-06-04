@@ -16,3 +16,5 @@ According to [basics-of-gpu-voxelization@developer.nvidia.com](https://developer
 - [shadowworks@developer.nvidia.com](https://developer.nvidia.com/shadowworks)
 - [Voxel Global Illumination@machinezero.github.io](http://machinezero.github.io/)
 - [Voxel-Based-Global-Illumination@GTC2014](http://on-demand.gputechconf.com/siggraph/2014/presentation/SG4114-Practical-Real-Time-Voxel-Based-Global-Illumination-Current-GPUs.pdf)
+- [voxelization-using-gpu-hardware-rasterizer](http://www.alexandre-pestana.com/voxelization-using-gpu-hardware-rasterizer/)
+- [Voxel Cone Tracing Global Illumination in OpenGL 4.3@geeks3d.com](http://www.geeks3d.com/20121214/voxel-cone-tracing-global-illumination-in-opengl-4-3/)
