@@ -13,3 +13,6 @@
 - What is **G-Buffer** ?
   - **Deferred rendering** works by splitting up data needed to perform lighting calculations into a number of **screen sized buffers**, which together are known as the **G-Buffer**.
   - a frame buffer object with multiple attachments
+
+## Reference
+- [Deferred Rendering](https://research.ncl.ac.uk/game/mastersdegree/graphicsforgames/deferredrendering/Tutorial%2015%20-%20Deferred%20Rendering.pdf)
