@@ -15,15 +15,18 @@
 
 ### Frame Buffer Objet in OpenGL
 - OpenGL FBOs support multiple rendering targets
-  - that is, a **single fragment shader** can write to **multiple colour attachments**. 
-  - The number of colour attachments supported is **dependent on your graphics hardware**, but may be as many as 8 separate
-attachments.
-- Example of rendering to multiple target 
-  - you might want to store the displayed scene’s normals on a per pixel basis in order to do some extra processing on them later.
-  - you might want to write fragments above a certain luminance to a separate render target in order to blur them later. 
+  - That is, a **single fragment shader** can write to **multiple colour attachments**. 
+  - The number of attachments supported is **dependent on graphics hardware**, may be as many as 8 attachments. 
 - The beauty of multiple render targets 
   - whatever rendering information you think you might need, you can get on a per pixel basis, and store into a texture.
-
+- Example of rendering to multiple target 
+  - you might store the displayed scene’s normals on a per pixel basis in order to do some extra processing on them later.
+  - you might write fragments above a certain luminance to a separate render target in order to blur them later.
+- constraints of FBO's attachments
+  - attachments cannot be of a compressed type.
+  - all of the attachments need to be of the same dimensions.
+- reference [Tutorial-Post-Processing@research.ncl.ac.uk](https://research.ncl.ac.uk/game/mastersdegree/graphicsforgames/postprocessing/Tutorial%2010%20-%20Post%20Processing.pdf)
 
 ## Reference
-- [Deferred Rendering](https://research.ncl.ac.uk/game/mastersdegree/graphicsforgames/deferredrendering/Tutorial%2015%20-%20Deferred%20Rendering.pdf)
+- [Tutorial-Deferred-Rendering@research.ncl.ac.uk](https://research.ncl.ac.uk/game/mastersdegree/graphicsforgames/deferredrendering/Tutorial%2015%20-%20Deferred%20Rendering.pdf)
+- [Tutorial-Post-Processing@research.ncl.ac.uk](https://research.ncl.ac.uk/game/mastersdegree/graphicsforgames/postprocessing/Tutorial%2010%20-%20Post%20Processing.pdf)
