@@ -23,7 +23,10 @@ Indirect illumination is an important element for realistic rendering. The compu
   - avoids costly precomputation steps
   - not restricted to low-frequency illumination     
 
-The core of approach is built upon a **pre-filtered hierarchical voxel representation** of the scene geometry. The representation is stored on the GPU in the form of **a dynamic sparse voxel octree**.
+## overview
+- The core of approach is built upon a **pre-filtered hierarchical voxel representation** of the scene geometry. 
+- The representation is stored on the GPU in the form of **a dynamic sparse voxel octree**.
+- Voxel cone tracing use the representation to quickly **estimate visibility and integrate incoming indirect energy** splatted in the structure from the light sources.
 
 ## Resources
 - [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization)
