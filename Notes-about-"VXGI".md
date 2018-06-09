@@ -60,6 +60,13 @@ Indirect illumination is an important element for realistic rendering. The compu
      - The aperture of the **specular cone** is derived from the **specular exponent** of the material, allowing to
 efficiently compute glossy reflections.
 ### hierarchical voxel structure
+- A hierarchical structure allows us to **avoid** using the actual geometric mesh and leads to indirect illumination in arbitrary scenes at an almost **geometry-independent** cost.
+- It is possible to improve precision near the observer and to abstract energy and occupancy information farther away.
+- Structure description
+  - The root node of the tree represents the entire scene. 
+  - Its children each represent an eighth of the parent’s volume and so forth. 
+  - This structure allows us to query filtered scene information(energy intensity, direction, occlusion, and local
+normal distribution functions - NDFs) with increasing precision by descending the tree hierarchy. 
 
 ## Resources
 - [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization)
