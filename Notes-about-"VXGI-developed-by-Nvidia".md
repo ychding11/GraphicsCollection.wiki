@@ -44,6 +44,21 @@ Indirect illumination is an important element for realistic rendering. The compu
 - An adaptive scene representation independent of the **mesh complexity** together with a fast **GPU-based mesh voxelization** and **octree-building** algorithm.
 - An efficient splatting scheme to **inject and filter** incoming radiance information into our **voxel structure**.
 - An efficient approximate cone-tracing integration.
+### alogrithm summary
+1. firstly inject incoming radiance (energy and direction) from dynamic light sources into the leaves of the sparse voxel octree hierarchy.
+   - This is done by rasterizing the scene from all light sources and splatting a photon for each visible surface fragment.
+1. In a second step, we filter the incoming radiance values into the higher levels of the octree (mipmap)
+   - How to fileter?
+   - Filter what?
+   - Why Filter?
+1. Finally, we render the scene from the camera.
+   - For each visible surface fragment, we combine the direct and indirect illumination. 
+   - We employ an approximate cone tracing to perform a final gathering.
+     - sending out a few cones **over the hemisphere** to collect illumination distributed in the octree.
+     - Typically for Phong-like BRDFs, a few large cones (~5) estimate the **diffuse energy** coming from the scene
+     - A tight cone in the reflected direction with respect to the viewpoint captures the **specular component**.
+     - The aperture of the **specular cone** is derived from the **specular exponent** of the material, allowing to
+efficiently compute glossy reflections.
 
 
 ## Resources
