@@ -10,6 +10,21 @@ According to [basics-of-gpu-voxelization@developer.nvidia.com](https://developer
 - It is also possible to utilize voxel information to make other decisions. 
 - For any ideas which could make use of coarse **spatially organized information** of a scene, voxel representation is worth considering.
 
+# Note about "Interactive Indirect Illumination Using Voxel Cone Tracing"
+Indirect illumination is an important element for realistic rendering. The computation is expensive and it highly dependent on the complexity of the scene and of the BRDF of the involved surfaces.
+
+- Two Elements of the algorithms:
+  - a hierarchical voxel octree representation generated and updated on the fly from a regular scene mesh 
+  - an approximate voxel cone tracing that allows for a fast estimation of the visibility and incoming energy
+- Addition property of the algorithms:
+  - it has an almost scene-independent performance
+  - octree-voxelization scheme can handle mplex scenes with dynamic content
+  - voxel cone tracing can efficiently estimate Ambient Occlusion
+  - avoids costly precomputation steps
+  - not restricted to low-frequency illumination     
+
+The core of approach is built upon a **pre-filtered hierarchical voxel representation** of the scene geometry. The representation is stored on the GPU in the form of **a dynamic sparse voxel octree**.
+
 ## Resources
 - [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization)
 - [vxgi@developer.nvidia.com](https://developer.nvidia.com/vxgi)
