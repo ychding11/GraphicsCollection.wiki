@@ -59,7 +59,7 @@ Indirect illumination is an important element for realistic rendering. The compu
      - A tight cone in the reflected direction with respect to the viewpoint captures the **specular component**.
      - The aperture of the **specular cone** is derived from the **specular exponent** of the material, allowing to
 efficiently compute glossy reflections.
-
+### hierarchical voxel structure
 
 ## Resources
 - [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization)
