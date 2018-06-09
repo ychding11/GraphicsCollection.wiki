@@ -3,6 +3,17 @@
 - How to handle Compute power constraint to make it "Real Time" ?
 - How to make it "Physically real" ?
 
+- There are well established **off-line solutions** for accurate global-illumination computation such as **path tracing**, or **photon mapping** . They cannot  achieve real-time performance even with optimizations.
+- Fast, but memory-intensive **relighting** for **static scenes** is possible, but involves a slow preprocessing step.
+- **Anti-radiance** allows us to deal with visibility indirectly by shooting negative light, and reaches interactive rates for a few thousand triangles.
+- To achieve higher framerates, the **light transport** is often discretized.
+  - The bounced direct light is computed via a set of **virtual point lights(VPL)**.
+  - For each such VPL, a shadow map is computed, which is often costly.
+    - Laine et al.proposed to reuse the shadow maps in static scenes. While this approach is very elegant, fast light movement and complex scene geometry can affect the reuse ratio. 
+    - Walter et al. use lightcuts to cluster VPLs hierarchically for each pixel
+    - Hasan et al. push this idea further to include coarsely sampled visibility relationships. 
+    - a costly computation of shadow maps cannot be avoided and does not result in real-time performance.
+    
 ## voxel representation
 According to [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization)
 - A voxel representation of a scene has **spatial data** as opposed to the conventional rasterization which just has depth value.
@@ -26,7 +37,14 @@ Indirect illumination is an important element for realistic rendering. The compu
 ## overview
 - The core of approach is built upon a **pre-filtered hierarchical voxel representation** of the scene geometry. 
 - The representation is stored on the GPU in the form of **a dynamic sparse voxel octree**.
-- Voxel cone tracing use the representation to quickly **estimate visibility and integrate incoming indirect energy** splatted in the structure from the light sources.
+- **Voxel cone tracing** use the representation to quickly **estimate visibility and integrate incoming indirect energy** splatted in the structure from the light sources.
+- It is a new **real-time mesh voxelization** and **octree building** and **filtering algorithm** that efficiently exploits the GPU rasterization pipeline to handle fully **dynamic scenes**.
+  - This octree representation is built once for the static part of the scene, and then updated interactively with moving objects or dynamic modifications.
+### contribution of paper
+- An adaptive scene representation independent of the **mesh complexity** together with a fast **GPU-based mesh voxelization** and **octree-building** algorithm.
+- An efficient splatting scheme to **inject and filter** incoming radiance information into our **voxel structure**.
+- An efficient approximate cone-tracing integration.
+
 
 ## Resources
 - [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization)
