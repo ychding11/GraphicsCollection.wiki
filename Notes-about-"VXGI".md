@@ -67,7 +67,26 @@ efficiently compute glossy reflections.
   - Its children each represent an eighth of the parent’s volume and so forth. 
   - This structure allows to query filtered scene information(energy intensity, direction, occlusion, and local
 normal distribution functions - NDFs) with increasing precision by descending the tree hierarchy. 
+### How to quickly voxelize arbitrary triangle-based scene
+- exploits the GPU rasterization pipeline
+- fast enough to be performed in each frame to handle fully dynamic scenes
+ 
+- In many scenes, large parts of the environment are usually static or updated locally upon user interaction.
+  - most updates are restricted and only applied when needed
+  - fully-dynamic objects need a perframe voxelization.
+- Both semi-static and fully dynamic objects are stored in the **same octree structure** for an easy traversal and a unified filtering. 
+- A time-stamp mechanism is used to differentiate both types
+- structure construction algorithm performs in two steps: octree building and MIPmapping of the values.
 
+- We first create the octree structure itself by using the GPU rasterization pipeline. 
+  - rasterize the mesh three times, along the three axis of the scene
+  - a viewport resolution set resolution of the maximum level of subdivision of the octree
+- disabling the depth test to prevent early culling
+  - we generate at least one fragment shader thread for each potentially-existing leaf node in the tree. 
+  - Each thread traverse the octree from top-to-bottom and directly subdivide it when needed. 
+  - Once the correct leaf node is found the surface attributes (texture color,normal,material) are written.
+
+---
 ## Resources
 - [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization)
 - [vxgi@developer.nvidia.com](https://developer.nvidia.com/vxgi)
