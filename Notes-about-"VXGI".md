@@ -44,14 +44,14 @@ Indirect illumination is an important element for realistic rendering. The compu
 - An adaptive scene representation independent of the **mesh complexity** together with a fast **GPU-based mesh voxelization** and **octree-building** algorithm.
 - An efficient splatting scheme to **inject and filter** incoming radiance information into our **voxel structure**.
 - An efficient approximate cone-tracing integration.
-### alogrithm summary
-1. firstly inject incoming radiance (energy and direction) from dynamic light sources into the leaves of the sparse voxel octree hierarchy.
+### Alogrithm Summary
+1. In first step, inject incoming radiance(energy and direction) from dynamic light sources into the leaves of the sparse voxel octree hierarchy.
    - This is done by rasterizing the scene from all light sources and splatting a photon for each visible surface fragment.
-1. In a second step, we filter the incoming radiance values into the higher levels of the octree (mipmap)
+1. In a second step, filter the incoming radiance values into the higher levels of the octree (mipmap)
    - How to fileter?
    - Filter what?
    - Why Filter?
-1. Finally, we render the scene from the camera.
+1. Finally, render the scene from the camera.
    - For each visible surface fragment, we combine the direct and indirect illumination. 
    - We employ an approximate cone tracing to perform a final gathering.
      - sending out a few cones **over the hemisphere** to collect illumination distributed in the octree.
@@ -59,13 +59,13 @@ Indirect illumination is an important element for realistic rendering. The compu
      - A tight cone in the reflected direction with respect to the viewpoint captures the **specular component**.
      - The aperture of the **specular cone** is derived from the **specular exponent** of the material, allowing to
 efficiently compute glossy reflections.
-### hierarchical voxel structure
+### Hierarchical Voxel Structure
 - A hierarchical structure allows us to **avoid** using the actual geometric mesh and leads to indirect illumination in arbitrary scenes at an almost **geometry-independent** cost.
-- It is possible to improve precision near the observer and to abstract energy and occupancy information farther away.
-- Structure description
+- It is possible to improve precision near observer and to abstract energy and occupancy information farther away by this structure. 
+- Hierarchical Structure Property
   - The root node of the tree represents the entire scene. 
   - Its children each represent an eighth of the parent’s volume and so forth. 
-  - This structure allows us to query filtered scene information(energy intensity, direction, occlusion, and local
+  - This structure allows to query filtered scene information(energy intensity, direction, occlusion, and local
 normal distribution functions - NDFs) with increasing precision by descending the tree hierarchy. 
 
 ## Resources
