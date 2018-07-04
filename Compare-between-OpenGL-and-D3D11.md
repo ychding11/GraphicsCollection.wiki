@@ -1,3 +1,7 @@
-- There is `UnorderedAccessView ` for Compute Shader. What's the corresponding type for OpenGL ?
+- There is `UnorderedAccessView ` in D3D11 Compute Shader. What's the corresponding type for OpenGL Compute Shader?
   - SSBO ?
   - Is there `Shader Resource View` concepts in OpenGL?
+- [RWTexture2D](https://docs.microsoft.com/zh-cn/windows/desktop/direct3dhlsl/sm5-object-rwtexture2d) object is a UAV-type object
+  - One Texture object can have multiple view(UAV, SRV) in D3D11. 
+  - How does OpenGL handle this issue? **SSBO**? **UBO**? **Texture Object**?
+- How does **3D Library** bind GPU Resources to a certain GPU Stage?
