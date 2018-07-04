@@ -1,0 +1,3 @@
+- There is `UnorderedAccessView ` for Compute Shader. What's the corresponding type for OpenGL ?
+  - SSBO ?
+  - Is there `Shader Resource View` concepts in OpenGL?
