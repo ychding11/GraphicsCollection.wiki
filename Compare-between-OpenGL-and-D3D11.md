@@ -5,3 +5,7 @@
   - One Texture object can have multiple view(UAV, SRV) in D3D11. 
   - How does OpenGL handle this issue? **SSBO**? **UBO**? **Texture Object**?
 - How does **3D Library** bind GPU Resources to a certain GPU Stage?
+- How to copy multi-sampled resources in D3D11 and OpenGL?
+  - How does D3D11 and OpenGL abstract multi-sampled Resources?
+  - So multi-sampled Resource is much larger in DRAM compared with single-sampled resource with identical format?
+  - How to handle the request which copy multiple-sampled resource into single sampled resource?
