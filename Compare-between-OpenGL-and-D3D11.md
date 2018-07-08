@@ -18,5 +18,9 @@
   - Buffer objects created by binding a name returned by GenBuffers to any of the valid targets are formally equivalent, but the GL may make different choices about **storage location** and **layout** based on the initial binding.
   - BindBuffer may also be used to bind an existing buffer object. If the bind is successful no change is made to the state of the newly bound buffer object, and any previous binding to target is broken.
   - For example:  ARRAY_BUFFER, ATOMIC_COUNTER_BUFFER, COPY_READ_BUFFER, SHADER_STORAGE_BUFFER, TEXTURE_BUFFER, UNIFORM_BUFFER, ELEMENT_ARRAY_BUFFER.
+- Buffer objects may be created and bound to indexed targets. Only valid for buffer type: ATOMIC_COUNTER_BUFFER, SHADER_STORAGE_BUFFER, TRANSFORM_FEEDBACK_BUFFER or UNIFORM_BUFFER.
+- `void BufferStorage( enum target, sizeiptr size, const void *data, bitfield flags )` The data store of a buffer object is created.
+- `void BufferData( enum target, sizeiptr size, const void *data, enum usage )` A `mutable data store` may be allocated for a buffer object.
+  - usage is provided as a performance hint only. The specified usage value does not constrain the actual usage pattern of the data store.
 
 
