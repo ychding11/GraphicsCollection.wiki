@@ -9,3 +9,14 @@
   - How does D3D11 and OpenGL abstract multi-sampled Resources?
   - So multi-sampled Resource is much larger in DRAM compared with single-sampled resource with identical format?
   - How to handle the request which copy multiple-sampled resource into single sampled resource?
+## Record for OpenGL
+- **Buffer objects** contain a **data store** holding a fixed-sized allocation of GPU memory.
+- A **buffer object** is created by binding a name returned by GenBuffers to a buffer target.
+- `void GenBuffers( sizei n, uint *buffers )` returns n previously unused buffer object names in buffers.
+- `void DeleteBuffers( sizei n, const uint *buffers )` buffers contains n names of buffer objects to be deleted. After a buffer object is deleted it has no contents, and its name is again unused.
+- `void BindBuffer( enum target, uint buffer )` If the buffer object named buffer has not been previously bound, the GL creates a new state vector, initialized with a zero-sized memory buffer and comprising all the state and with the same initial values.
+  - Buffer objects created by binding a name returned by GenBuffers to any of the valid targets are formally equivalent, but the GL may make different choices about **storage location** and **layout** based on the initial binding.
+  - BindBuffer may also be used to bind an existing buffer object. If the bind is successful no change is made to the state of the newly bound buffer object, and any previous binding to target is broken.
+  - For example:  ARRAY_BUFFER, ATOMIC_COUNTER_BUFFER, COPY_READ_BUFFER, SHADER_STORAGE_BUFFER, TEXTURE_BUFFER, UNIFORM_BUFFER, ELEMENT_ARRAY_BUFFER.
+
+
