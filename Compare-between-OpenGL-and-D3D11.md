@@ -19,8 +19,14 @@
   - BindBuffer may also be used to bind an existing buffer object. If the bind is successful no change is made to the state of the newly bound buffer object, and any previous binding to target is broken.
   - For example:  ARRAY_BUFFER, ATOMIC_COUNTER_BUFFER, COPY_READ_BUFFER, SHADER_STORAGE_BUFFER, TEXTURE_BUFFER, UNIFORM_BUFFER, ELEMENT_ARRAY_BUFFER.
 - Buffer objects may be created and bound to indexed targets. Only valid for buffer type: ATOMIC_COUNTER_BUFFER, SHADER_STORAGE_BUFFER, TRANSFORM_FEEDBACK_BUFFER or UNIFORM_BUFFER.
-- `void BufferStorage( enum target, sizeiptr size, const void *data, bitfield flags )` The data store of a buffer object is created.
-- `void BufferData( enum target, sizeiptr size, const void *data, enum usage )` A `mutable data store` may be allocated for a buffer object.
+- `void BufferStorage( enum target, sizeiptr size, const void *data, bitfield flags )` The data store of a buffer object is created. <sup>59, 81/784, glspec44.core.pdf</sup>
+  - Such a data store may not be re-allocated through further calls to BufferStorage or BufferData.
+  - data specifies the address in client memory of the data that should be used to initialize the buffer’s data store. If data is NULL, the data store of the buffer is created, but contains undefined data.
+  - flags is the bitwise OR of flags describing the intended usage of the buffer object’s data store by the application
+    - DYNAMIC_STORAGE_BIT The contents of the data store may be updated after creation through calls to BufferSubData.
+    - MAP_READ_BIT The data store may be mapped by the client for read access
+    - MAP_WRITE_BIT The data store may be mapped by the client for write access
+- `void BufferData( enum target, sizeiptr size, const void *data, enum usage )` A **mutable data store** may be allocated for a buffer object.
   - usage is provided as a performance hint only. The specified usage value does not constrain the actual usage pattern of the data store.
 
 
