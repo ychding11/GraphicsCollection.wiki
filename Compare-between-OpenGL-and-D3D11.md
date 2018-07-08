@@ -9,7 +9,7 @@
   - How does D3D11 and OpenGL abstract multi-sampled Resources?
   - So multi-sampled Resource is much larger in DRAM compared with single-sampled resource with identical format?
   - How to handle the request which copy multiple-sampled resource into single sampled resource?
-## Record for OpenGL
+## Record for OpenGL Buffer Ojbect
 - **Buffer objects** contain a **data store** holding a fixed-sized allocation of GPU memory.
 - A **buffer object** is created by binding a name returned by GenBuffers to a buffer target.
 - `void GenBuffers( sizei n, uint *buffers )` returns n previously unused buffer object names in buffers.
@@ -29,4 +29,10 @@
 - `void BufferData( enum target, sizeiptr size, const void *data, enum usage )` A **mutable data store** may be allocated for a buffer object.
   - usage is provided as a performance hint only. The specified usage value does not constrain the actual usage pattern of the data store.
 
-
+## Record for OpenGL Texture Ojbect
+- The contents of a texture may be made available for shaders to read and write by binding the texture to one of a collection of image units. Unlike texture image units, image units do not have a separate attachment for each texture target texture. each image unit may have only one texture bound at a time.<sup>258, 280/784, glspec44.core.pdf</sup>
+- `void BindImageTexture( uint unit, uint texture, int level, boolean layered, int layer, enum access, enum format )`
+  - unit identifies the image unit, texture is the name of the texture, and level selects a single level of the texture. **If texture is zero, any texture currently bound to image unit unit is unbound**.
+  - format specifies the format that the elements of the image will be treated.
+  - access specifies whether the texture bound to the image will be treated as READ_ONLY, WRITE_ONLY, or READ_WRITE.
+  - 
