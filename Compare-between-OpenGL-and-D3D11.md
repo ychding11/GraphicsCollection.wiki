@@ -36,15 +36,21 @@
 - `void GenTextures( sizei n, uint *textures )` returns n previously unused texture names in textures. These names are marked as used, for the purposes of GenTextures only, but they acquire texture state and a dimensionality only when they are first bound. The new texture object bound to target is, and remains a texture of the dimensionality and type specified by target until it is deleted.
 - `void BindTextures( uint first, sizei count, const uint *textures )` binds count existing texture objects to texture image units numbered first through first + count - 1. If textures is not NULL, it specifies an array of count values, each of which must be zero or the name of an existing texture object.
 - **void BindTexture( enum target, uint texture )** with target set to the desired texture target and texture set to the unused name. The resulting texture object is a new state vector, comprising all the state and with the same initial values.
-- The fragment shader is responsible for interpreting the result of a texture lookup as the correct data type, otherwise the result is undefined.
-- One- and two-dimensional array textures are arrays of one- or two-dimensional images, consisting of one or more layers
+
 - `void ActiveTexture( enum texture )` specifies the active texture unit selector. 
   - The selector may be queried by calling GetIntegerv with pname set to ACTIVE_TEXTURE.
   - The active texture unit selector selects the **texture image unit** accessed by commands involving texture image processing. Such commands include TexParameter, TexImage, BindTexture, and queries of all such state.
   - Each texture image unit consists of all the texture state.
-- The contents of a texture may be made available for shaders to read and write by binding the texture to one of a collection of image units. Unlike texture image units, image units do not have a separate attachment for each texture target texture. each image unit may have only one texture bound at a time.<sup>258, 280/784, glspec44.core.pdf</sup>
-- `void BindImageTexture( uint unit, uint texture, int level, boolean layered, int layer, enum access, enum format )`
-  - unit identifies the image unit, texture is the name of the texture, and level selects a single level of the texture. **If texture is zero, any texture currently bound to image unit unit is unbound**.
+
+- The contents of a texture may be made available for shaders to **read and write** by binding the texture to one of a collection of image units. Unlike texture image units, image units do not have a separate attachment for each texture target texture. each image unit may have only one texture bound at a time.<sup>258, 280/784, glspec44.core.pdf</sup>
+  - `void BindImageTexture( uint unit, uint texture, int level, boolean layered, int layer, enum access, enum format )`
+  - unit identifies the image unit, texture is the name of the texture, and level selects a single level of the texture. 
+  - **If texture is zero, any texture currently bound to image unit unit is unbound**.
   - format specifies the format that the elements of the image will be treated.
   - access specifies whether the texture bound to the image will be treated as READ_ONLY, WRITE_ONLY, or READ_WRITE.
-  - 
+
+- A **buffer texture** is similar to a one-dimensional texture. However, unlike other texture types, a buffer object is 
+ attached to a buffer texture and the texel array is taken from thatbuffer object’s data store.
+  - Buffer textures do not have multiple image levels, only a single data store is available.
+  - `void TexBufferRange( enum target, enum internalformat, uint buffer, intptr offset, sizeiptr size )` attaches the range of the storage for the buffer object named buffer for size units, starting at offset to the active buffer texture, and specifies an internal format for the texel array found in the range of the attached buffer object.
+  - `void TexBuffer( enum target, enum internalformat, uint buffer )`
