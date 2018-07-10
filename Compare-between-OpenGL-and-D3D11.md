@@ -9,6 +9,10 @@
   - How does D3D11 and OpenGL abstract multi-sampled Resources?
   - So multi-sampled Resource is much larger in DRAM compared with single-sampled resource with identical format?
   - How to handle the request which copy multiple-sampled resource into single sampled resource?
+## Record for OpenGL FrameBuffer Object
+- The GL supports copying the rendered contents of the framebuffer into the images of a texture object.
+- The GL supports rendering directly into the images of a texture object.
+  - `void FramebufferTexture( enum target, enum attachment, uint texture, int level );`
 ## Record for OpenGL Buffer Ojbect
 - **Buffer objects** contain a **data store** holding a fixed-sized allocation of GPU memory.
   - A **buffer object** is created by binding a name returned by `GenBuffers` to a buffer target.
