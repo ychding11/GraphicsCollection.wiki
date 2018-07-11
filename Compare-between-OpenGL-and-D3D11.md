@@ -10,7 +10,10 @@
   - So multi-sampled Resource is much larger in DRAM compared with single-sampled resource with identical format?
   - How to handle the request which copy multiple-sampled resource into single sampled resource?
 ## Record for OpenGL FrameBuffer Object
-- How to understand the GL context is bound to the default framebuffer ?
+- How to understand the GL context is bound to the **default framebuffer** ?
+  - window-system provides default framebuffer. 
+  - The storage, dimensions, allocation, format of images attached to framebuffer are managed by the window system.
+  - Application-created framebuffer objects can be used instead of the default framebuffer.
 - The GL supports copying the rendered contents of the framebuffer into the images of a texture object.
 - The GL supports rendering directly into the images of a texture object.
   - `void FramebufferTexture( enum target, enum attachment, uint texture, int level );`
