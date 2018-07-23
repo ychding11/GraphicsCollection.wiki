@@ -9,6 +9,10 @@
   - How does D3D11 and OpenGL abstract multi-sampled Resources?
   - So multi-sampled Resource is much larger in DRAM compared with single-sampled resource with identical format?
   - How to handle the request which copy multiple-sampled resource into single sampled resource?
+# Vertex Stage
+## Vertex Format & Buffer storage
+- [Vertex_Specification@khronos.org](https://www.khronos.org/opengl/wiki/Vertex_Specification)
+  - Good material about VAO which handles vertex fromat and its attribute buffer.
 ## Record for OpenGL FrameBuffer Object
 - How to understand the GL context is bound to the **default framebuffer** ?
   - window-system provides default framebuffer. 
