@@ -1,0 +1,10 @@
+- How to transfer Model data into Render?
+  - How does render hold the Model data?
+- How to update shader parameters?
+  - Camera parameters
+  - Light parameters
+  - shader specific parameters 
+- How should Camera and Light interact with Shader, so that the update process is easy ?
+- How to control render pass ?
+  - render state switch frequently
+  - apply different shader program
