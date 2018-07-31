@@ -1,9 +1,10 @@
-- How to transfer Model data into Render?
+## How to transfer Model data into Render?
   - How does render hold the Model data which always have different format?
     - wavefront object
     - utah teapot parametric surface
     - cube, quad, sphere
-- How to update shader parameters?
+## How to update shader parameters?
+- Category of Shader Parameters
   - Camera parameters
   - Light parameters
   - shader specific parameters 
