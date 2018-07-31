@@ -1,13 +1,12 @@
 ## DX11 Tessellation
-- The domain shader is **run once per vertex** and calculates the final vertex's position and attributes.
+- The domain shader **runs once per vertex** and calculates final vertex's position & attributes.
   - It receives the **UVW** from the fixed function tessellator, `SV_DomainLocation`.
   - It receives the **control point outputs** from the hull shader.
 - Hull Shader need to calcualte the tessellation factor perpatch
   - SV_TessFactor
   - SV_InsideTessFactor
 - How does HW Tessellator work ?
-  - How to insert new vertex and keep toplogy ?
-
+  - How to insert new vertex and keep topology ?
 - In DirectX 11 Tessellation pipeline
   - It's domain shader's responsibility to calculate final attribute of each vertex.
     - SV_POSITION
