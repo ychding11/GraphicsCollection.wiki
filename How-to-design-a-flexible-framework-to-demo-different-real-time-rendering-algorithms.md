@@ -3,6 +3,10 @@
     - wavefront object
     - utah teapot parametric surface
     - cube, quad, sphere
+## How is Render notified by **Back Buffer change** ?
+- This change always cause resource reclaim, Camera projection update.
+## How does Render handle different view and viewport mapping flexibly?
+- It is a common requirement 
 ## How to update shader parameters?
 - Category of Shader Parameters
   - Camera parameters
