@@ -19,3 +19,4 @@
 - [surface@stanford](https://graphics.stanford.edu/courses/cs348a-09-fall/Handouts/surfaces8.pdf)
 - [T-Spline@autodesk](http://aucache.autodesk.com/au2016/sessionsFiles/17798/11277/handout_17798_PD17798-Lobos-AU2016.pdf)
 - [GDC2011EpicNVIDIAComposite](https://www.nvidia.com/content/PDF/GDC2011/GDC2011EpicNVIDIAComposite.pdf)
+- [Cutman-clark](http://twvideo01.ubm-us.net/o1/vault/GDC2014/Presentations/Brainerd_Wade_Tessellation_in_Call.pdf)
