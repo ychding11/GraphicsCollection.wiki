@@ -9,29 +9,15 @@ Each Bezier Patch was controlled by 16 control points. I used GPU tessellator ha
 
 # DirectXMath 
 ## Data type
-    HRESULT DirectX::CreateWICTextureFromFile( ID3D11Device* d3dDevice,
-                                           ID3D11DeviceContext* d3dContext,
-                                           const wchar_t* fileName,
-                                           ID3D11Resource** texture,
-                                           ID3D11ShaderResourceView** textureView,
-                                           size_t maxsize )
-This API does not support HDR format.
-XMMATRIX definition    
->     union
->     {
->         XMVECTOR r[4];
->         struct
->         {
->             float _11, _12, _13, _14;
->             float _21, _22, _23, _24;
->             float _31, _32, _33, _34;
->             float _41, _42, _43, _44;
->         };
->         float m[4][4];
->     };
+- [directxmath-portal@ms](https://docs.microsoft.com/en-us/windows/desktop/dxmath/directxmath-portal)
+- [directxmath-functions](https://docs.microsoft.com/en-us/windows/desktop/dxmath/ovw-xnamath-reference-functions)
+- [xmvector](https://docs.microsoft.com/en-us/windows/desktop/dxmath/xmvector-data-type)
+- [xmmatrix](https://msdn.microsoft.com/en-us/library/Ee419959(v=VS.85).aspx)
 
-HLSL's keyword *row_major* and *column_major* dertermines how to intepret the fetched data in 
-constant register. *column_major* is the default option for matrix in hlsl.
+## Misc
+- HRESULT DirectX::CreateWICTextureFromFile(), This API does not support HDR format.
+- HLSL's keyword *row_major* and *column_major* dertermines how to intepret the fetched data in constant register.
+  - *column_major* is the default option for matrix in hlsl.
 
 # Tools for environment map
 - [CubeMapGen](https://gpuopen.com/archive/gamescgi/cubemapgen/)
