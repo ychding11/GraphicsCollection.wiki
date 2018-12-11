@@ -1,20 +1,28 @@
 ## Deferred rendering
 ### Problems of Lighting
-- Fragments getting ran through fragment shader might not actually be seen on screen, **wasting time**.
-- Objects without reach of the light may still end up with running fragments shader, **wasting time**. 
+- It may waste time on fragments which not not actually visible.
+- It may waste time on objects which is out of the reach of the light.
+- The complexity is high: N objects X M lights. It becomes worse if there is heavy pixel shading.
 
-
-### Key points in Deferred rendering
+### Key points in Deferred Rendering
 - Lighting calculations would be performed in **image space**  to reduce complexity.
   - Only ran on fragments that ended up as pixels in the final back buffer.
   - It is a way to make **real-time lighting** a kind of **post-processing effect**.
-- **deferred rendering** is a multipass rendering algorithm
-  - one to draw the world, one to light it, and one to present result on screen
-- Concept of **G-Buffer** ?
-  - **Deferred rendering** works by splitting up data needed to perform lighting calculations into a number of **screen sized buffers**, which together are known as the **G-Buffer**.
-  - frame buffer object with multiple attachments
+- Deferred rendering is a multi-pass rendering algorithm.
+- G-Buffer, storing info like Position, Normal, Tex which are needed in Lighting Pass.
+  - It may be implemented as frame buffer with multiple attachments in OpenGL.
+- Positives of Deferred Shading
+  - Easy for screen space raytracing.
+  - Easy for applying shadow.
+  - Easy for Area Lighting.
+### Negatives in Deferred Rendering
+This [post](https://www.gamedev.net/forums/topic/677570-when-would-you-want-to-use-forward-or-differed-rendering/) summarize the defects of Deferred Shading.
+- massive bandwidth consuming by G-Buffer.
+- Hard for Alpha blend. How to handle transparent objects correctly in UE4?
+- Hard for MSAA.
+- Material limitation by G-Buffer. 
 
-### Frame Buffer Objet in OpenGL
+### Frame Buffer in OpenGL
 - OpenGL FBOs support multiple rendering targets
   - That is, a **single fragment shader** can write to **multiple colour attachments**. 
   - The number of attachments supported is **dependent on graphics hardware**, may be as many as 8 attachments. 
