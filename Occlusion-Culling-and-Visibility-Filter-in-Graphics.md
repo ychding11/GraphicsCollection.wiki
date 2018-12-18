@@ -7,15 +7,23 @@ It is to avoid drawing invisible triangles due to being occluded by other solid 
   - How does it know which is occludee and which is occluder ? in primitive levle ? in object level ? So this method is much suitable for some scene, but not for others ?
   - Does it have impact on scene management, say, make it more complicated ?
 
-### GPU Based Occlusion Culling
-- Example: [blog](https://interplayoflight.wordpress.com/2017/11/15/experiments-in-gpu-based-occlusion-culling/)
-  - Compute Shader based. Hi-Z Occlusion Buffer based.
+### GPU Computing Based Occlusion Culling
+- Example in this [blog](https://interplayoflight.wordpress.com/2017/11/15/experiments-in-gpu-based-occlusion-culling/)
+  - It is Compute Shader based. It is Hi-Z Occlusion Buffer based.
   - Render the depth of all main occluders(walls in this example) to a texture called occlusion buffer. 
-    - Its resolution depends on application.
-    - The way to generate mip-map of Occlusion buffer.
+    - Buffer resolution depends on application.
+    - The way to generate mip-map of Occlusion buffer depends on application.
+      - Maybe by max operation, maybe by min operation.
+      - It is to improve performance.
+      - How to determine mip-map level at run time ? Is it reasonable ?
     - To do occlusion on GPU by compute shader.
+  - If Hi-Z occlusion buffer is ready, we can do occlusion test in Compute shader.
+    - It converts each AABB into NDC and generate a closest quad.
+    - Then it compare with Hi-Z Buffer to determine visibility.
+    - The input of Compute Shader is a list of AABB of each object.
+    - The Compute Shader outputs attributes of test-passed objects.
 
-### GPU Occlusion Query
+### GPU Based Occlusion Query
   - It is in draw call level. It would double draw calls.
     - which granularity draw call based ?
   - It cannot cannot tell instances when using instanced draw calls
@@ -27,7 +35,7 @@ It is to avoid drawing invisible triangles due to being occluded by other solid 
     - avoids rasterization of the object(character in paper) under testing. Read details in paper.
     - can test instance one by one
     - still need to read result back from GPU
-## Related topics and Reference
+## Visibility Buffer(Topics and Reference)
 - [Visibility Buffer](http://jcgt.org/published/0002/02/04/)
 - [triangle visibility buffer](https://diaryofagraphicsprogrammer.blogspot.com/2018/03/triangle-visibility-buffer.html)
   - visibility buffer use much less memory compared with G-Buffer. So It reduces bandwidth.
