@@ -12,13 +12,33 @@
     - Walter et al. use lightcuts to cluster VPLs hierarchically for each pixel
     - Hasan et al. push this idea further to include coarsely sampled visibility relationships. 
     - a costly computation of shadow maps cannot be avoided and does not result in real-time performance.
-    
-## Voxel Representation
+ 
+## GPU Voxelization   
+### Voxel Representation
 According to [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization), Positive of Voxel Representation is summarized as following.
 - A voxel representation has **spatial data** as opposed to conventional rasterization which just has depth value.
 - A voxelized scene can be easily traversed spatially. It enables rendering techniques requiring spatial data such as **indirect illumination**, **ambient occlusion** and **volumetric light shafts**. 
 - It is also possible to utilize voxel information to make other effects. 
 - For any ideas which could make use of coarse **spatially organized information** of a scene, voxel representation is worth considering.
+
+### Visualize Vexel 
+This [post](http://www.alexandre-pestana.com/voxel-visualization-using-drawindexedinstancedindirect/) is a good material to read. It uses **DrawIndexedInstanced()** to visualize all "non-empty" voxel by a single draw call. So it can also be regarded as an usage demo for **DrawIndexedInstanced()**.
+- Create D3D11 buffer with flag **D3D11_RESOURCE_MISC_DRAWINDIRECT_ARGS**.
+- Create a UAV for *draw indirect argument buffer*, in order to access it in Compute Shader.
+  - Compute Shader update *draw indirect argument buffer* by atomic add *InterlockedAdd()*. 
+  - Compute Shader generate per-instance data. 
+- After Compute Shader finished, Draw all instances by a single "indirect draw call".
+- Indirect Draw Arguments need to be updated in Compute Shader
+```
+struct DrawArgs
+{
+   uint IndexCountPerInstance;
+   uint InstanceCount;
+   uint StartIndexLocation;
+   int BaseVertexLocation;
+   uint StartInstanceLocation;
+};
+```
 
 # Note about "Interactive Indirect Illumination Using Voxel Cone Tracing"
   Indirect illumination is an important element for realistic rendering. But it is expensive and it highly dependent on the complexity of the scene and that of the BRDF of surfaces.
