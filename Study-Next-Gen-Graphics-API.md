@@ -5,7 +5,7 @@
   -  Is there an explicitly Types of APIs to do that ?
 - How about Geometry Shader in Metal ?
 - How about Blend Mode in Metal ?
-- Compared with D3D11, It has much less Stages. It put them into two categories: Vertex and Pixel.
+- Compared with D3D11, Metal has much less Stages. It puts GPU work into two categories: Vertex and Pixel.
 - Metal interleaves Compute into Rendering deeply.
 
 ## Resources
