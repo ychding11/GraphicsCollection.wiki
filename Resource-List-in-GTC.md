@@ -14,6 +14,7 @@
 ## [nvidia-opengl-in-2016@GTC2016](http://on-demand.gputechconf.com/siggraph/2016/presentation/sig1609-kilgard-jeffrey-keil-nvidia-opengl-in-2016.pdf)
 - "pass-through" geometry shader, duplicate primitive according to viewport mask. 
 - slide "viewport array visualized" is very impressive.
-- Layer Rendering always needs "geometry shader" to tag  gl_Layer for primitive ?
+- Layer Rendering always needs "geometry shader" to tag  gl_Layer for primitive ? Not always true with extensions.
   -  gl_Layer is must required to use as an index of texture array.
+- Render a CubeMap by a single pass with  NV_viewport_swizzle.
 
