@@ -34,6 +34,10 @@ I would give a review and hope to learn something.
     - A wrap to Raw D3D12 Buffer to make it easy to use in Framework.
 - It Put it in framework to make it deeply involved with application. It should give a way and let app to do it.
   - Perhaps by pure virtual function to enforce app to implement its own way. 
+### Hotspot at startup
+- After profiling, [LoadMaterialResources(meshMaterials, fileDirectory, settings.ForceSRGB, materialTextures)](https://github.com/TheRealMJP/DeferredTexturing/blob/master/SampleFramework12/v1.01/Graphics/Model.cpp#L539)
+- Is is possible to apply multi-threading ?
+
 
 <!--
 /// Create Device & Check Feature Requirements
@@ -47,4 +51,6 @@ I would give a review and hope to learn something.
 /// Create Root Signature
 /// Create Compute PSO
 void Initialize(D3D_FEATURE_LEVEL minFeatureLevel, uint32 adapterIdx)
+
+[Compare Visual Studio 2017 IDEs](https://visualstudio.microsoft.com/vs/compare/)
 -->
