@@ -5,6 +5,7 @@
 - **Back Buffer Update** , Camera Updates
   - It always causes resource reclaim, Camera projection update.
 - Render Parameter Updates
+- UI Update
 - A global render option to record all such update ?
 ### How does Render handle different views
 - It is a common requirement, for example, debug view
@@ -22,6 +23,17 @@
 ## Case Study
 There is a small framework for D3D12 in [DeferredTexturing](https://github.com/TheRealMJP/DeferredTexturing) in github.
 I would give a review and hope to learn something.
+### Window and swap chain update
+- a class Window to handle stuff involving with windows system.
+- a class App register a call back function to handle swap chain rebuild.
+### User options
+- It is a little complicated design. 
+  - [class Setting](https://github.com/TheRealMJP/DeferredTexturing/blob/master/SampleFramework12/v1.01/Settings.h#L68)
+  - [class SettingsContainer](https://github.com/TheRealMJP/DeferredTexturing/blob/master/SampleFramework12/v1.01/Settings.h#L447)
+  - [struct ConstantBuffer](https://github.com/TheRealMJP/DeferredTexturing/blob/master/SampleFramework12/v1.01/Graphics/GraphicsTypes.h#L141)
+    - A wrap to Raw D3D12 Buffer to make it easy to use in Framework.
+- It Put it in framework to make it deeply involved with application. It should give a way and let app to do it.
+  - Perhaps by pure virtual function to enforce app to implement its own way. 
 
 <!--
 /// Create Device & Check Feature Requirements
