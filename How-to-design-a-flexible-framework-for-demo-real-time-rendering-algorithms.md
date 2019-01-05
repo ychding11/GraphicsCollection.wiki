@@ -37,7 +37,10 @@ I would give a review and hope to learn something.
 ### It takes a long time to startup
 - After profiling, [LoadMaterialResources(meshMaterials, fileDirectory, settings.ForceSRGB, materialTextures)](https://github.com/TheRealMJP/DeferredTexturing/blob/master/SampleFramework12/v1.01/Graphics/Model.cpp#L539)
 - Is is possible to apply multi-threading ?
-
+### Shader Management
+- The exposed interface is quit simple.
+  - The main interface is [CompileFromFile()](https://github.com/TheRealMJP/DeferredTexturing/blob/master/SampleFramework12/v1.01/Graphics/ShaderCompilation.cpp#L529)
+  - The main data type is [CompiledShaderPtr](https://github.com/TheRealMJP/DeferredTexturing/blob/master/SampleFramework12/v1.01/Graphics/ShaderCompilation.h#L89)
 
 <!--
 /// Create Device & Check Feature Requirements
