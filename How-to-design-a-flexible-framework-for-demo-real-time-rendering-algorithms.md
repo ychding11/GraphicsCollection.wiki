@@ -2,18 +2,18 @@
 - How does render hold 3D Model data with different formats ?
   - (wavefront object), parametric surface(utah teapot), simple mesh(cube, quad, sphere).
 ### How does Render response to user input 
-- **Back Buffer change** , move Camera
-  - This change always cause resource reclaim, Camera projection update.
-- Parameter Change
-### How does Render handle different views and view port mapping flexibly?
-- It is a common requirement 
+- **Back Buffer Update** , Camera Updates
+  - It always causes resource reclaim, Camera projection update.
+- Render Parameter Updates
+- A global render option to record all such update ?
+### How does Render handle different views
+- It is a common requirement, for example, debug view
 ### How to update Shader Parameters
 - Category of Shader Parameters
   - Camera parameters Light parameters
   - Shader specific parameters 
 - Use a big Constant Buffer
 - How should Camera and Light interact with Shader Parameter, so that the update process is easy ?
-- How to handle user input and global render option ?
 ### How to control render process
 - How to control render pass which maybe determined by different render algorithms ?
   - render state switch frequently
