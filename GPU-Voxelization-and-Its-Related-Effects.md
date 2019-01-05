@@ -52,32 +52,30 @@ struct DrawArgs
   - avoids costly precomputation steps
   - not restricted to low-frequency illumination     
 ## overview
-- The core of approach is built upon a **pre-filtered hierarchical voxel representation** of the scene geometry. 
-- The representation is stored on the GPU in the form of **a dynamic sparse voxel octree**.
+- The approach is built upon a **pre-filtered hierarchical voxel representation** of the scene geometry. It is stored in GPU in form of **dynamic sparse voxel octree**.
 - **Voxel cone tracing** use the representation to quickly **estimate visibility and integrate incoming indirect energy** splatted in the structure from the light sources.
-- It is a new **real-time mesh voxelization** and **octree building** and **filtering algorithm** that efficiently exploits the GPU rasterization pipeline to handle fully **dynamic scenes**.
-  - This octree representation is built once for the static part of the scene, and then updated interactively with moving objects or dynamic modifications.
+- It is a combination of **real-time mesh voxelization**, **octree building** and **filtering algorithm** that efficiently exploit GPU rasterization to handle **dynamic scenes**.
+  - This octree is built once for the static part of the scene, and then updated interactively with moving objects or dynamic modifications.
 ### contribution of paper
-- An adaptive scene representation independent of the **mesh complexity** together with a fast **GPU-based mesh voxelization** and **octree-building** algorithm.
+- An adaptive scene representation by fast **GPU-based mesh voxelization** and **octree-building**.
 - An efficient splatting scheme to **inject and filter** incoming radiance information into our **voxel structure**.
-- An efficient approximate cone-tracing integration.
+- An efficient approximate **cone-tracing** integration.
 ### Alogrithm Summary
-1. In first step, inject incoming radiance(energy and direction) from dynamic light sources into the leaves of the sparse voxel octree hierarchy.
-   - This is done by rasterizing the scene from all light sources and splatting a photon for each visible surface fragment.
-1. In a second step, filter the incoming radiance values into the higher levels of the octree (mipmap)
+1. Inject incoming radiance(energy and direction) from dynamic light sources into leaves of sparse voxel octree hierarchy.
+   - By rasterizing the scene from all light sources and splatting a photon for each visible surface fragment.
+1. Filter incoming radiance values into the higher levels of the octree (mipmap)
    - How to fileter?
    - Filter what?
    - Why Filter?
-1. Finally, render the scene from the camera.
-   - For each visible surface fragment, we combine the direct and indirect illumination. 
-   - We employ an approximate cone tracing to perform a final gathering.
-     - sending out a few cones **over the hemisphere** to collect illumination distributed in the octree.
-     - Typically for Phong-like BRDFs, a few large cones (~5) estimate the **diffuse energy** coming from the scene
+1. Render scene from the camera.
+   - For each visible surface fragment, combine direct and indirect illumination. 
+   - Employ an approximate **cone tracing** to perform final gathering.
+     - Sending out a few **cones over the hemisphere** to collect illumination distributed in the octree.
+     - For Phong-like BRDFs, a few large cones (~5) estimate the **diffuse energy** coming from the scene
      - A tight cone in the reflected direction with respect to the viewpoint captures the **specular component**.
-     - The aperture of the **specular cone** is derived from the **specular exponent** of the material, allowing to
-efficiently compute glossy reflections.
+     - The aperture of **specular cone** is derived from the **specular exponent** of material, for glossy reflections.
 ### Hierarchical Voxel Structure
-- A hierarchical structure allows us to **avoid** using the actual geometric mesh and leads to indirect illumination in arbitrary scenes at an almost **geometry-independent** cost.
+- A hierarchical structure allows to **avoid** using geometric mesh and leads to indirect illumination in arbitrary scenes at an almost **geometry-independent** cost.
 - It is possible to improve precision near observer and to abstract energy and occupancy information farther away by this structure. 
 - Hierarchical Structure Property
   - The root node of the tree represents the entire scene. 
