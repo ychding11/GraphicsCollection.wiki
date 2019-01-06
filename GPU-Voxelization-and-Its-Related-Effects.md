@@ -76,6 +76,10 @@ struct DrawArgs
      - The aperture of **specular cone** is derived from the **specular exponent** of material, for glossy reflections.
 ### Hierarchical Voxel Structure
 - A hierarchical structure allows to **avoid** using geometric mesh and leads to indirect illumination in arbitrary scenes at an almost **geometry-independent** cost.
+- Both semi-static and fully dynamic objects are stored in the **same octree structure** for an easy traversal and a unified filtering. 
+  - A time-stamp mechanism is used to differentiate both types.
+  - fully-dynamic objects need a per-frame voxelization.
+- structure construction algorithm performs in two steps: **octree building and mip-mapping** .
 - It is possible to improve precision near observer and to abstract energy and occupancy information farther away by this structure. 
 - Hierarchical Structure Property
   - The root node of the tree represents the entire scene. 
@@ -83,17 +87,11 @@ struct DrawArgs
   - This structure allows to query filtered scene information(energy intensity, direction, occlusion, and local
 normal distribution functions - NDFs) with increasing precision by descending the tree hierarchy. 
 ### How to quickly voxelize arbitrary triangle-based scene
-- Exploit the GPU rasterization
-- fast enough to be performed in each frame to handle fully dynamic scenes
+- Exploit GPU rasterizer, fast enough to perform in each frame to handle fully dynamic scenes
 - In many scenes, large parts of the environment are usually static or updated locally upon user interaction.
   - most updates are restricted and only applied when needed
   - fully-dynamic objects need a perframe voxelization.
-- Both semi-static and fully dynamic objects are stored in the **same octree structure** for an easy traversal and a unified filtering. 
-- A time-stamp mechanism is used to differentiate both types
-- structure construction algorithm performs in two steps: octree building and MIPmapping of the values.
-- We first create the octree structure itself by using the GPU rasterization pipeline. 
-  - rasterize the mesh three times, along the three axis of the scene
-  - a viewport resolution set resolution of the maximum level of subdivision of the octree
+- first create the octree structure itself by using the GPU rasterization pipeline. 
 - disabling the depth test to prevent early culling
   - we generate at least one fragment shader thread for each potentially-existing leaf node in the tree. 
   - Each thread traverse the octree from top-to-bottom and directly subdivide it when needed. 
