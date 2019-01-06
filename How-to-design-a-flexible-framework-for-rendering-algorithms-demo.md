@@ -1,3 +1,4 @@
+<!--
 ### How to feed 3D Model data into Render
 - How does render hold 3D Model data with different formats ?
   - (wavefront object), parametric surface(utah teapot), simple mesh(cube, quad, sphere).
@@ -19,6 +20,19 @@
 - How to control render pass which maybe determined by different render algorithms ?
   - render state switch frequently
   - apply different shader program in different pass
+-->
+
+### practical for GlobalIllumination code
+- A self-contained **assert system** to check parameter and conditions. It would give a unified feeling.
+  - It requires a detailed plan about **return value** of function call.
+- Different Camera, Camera Parameter leads to Uniform Buffer Update.
+  - Camera holds a device resource to update by itself ?
+  - Camera notify 3rd module to do that ? 
+- Different Render Target: Final Scene, Scene Depth, Shadow Map, G-Buffer
+- Mesh Data & Device Buffer
+- Different Render Pass & Different Render Target & Different Vertex Layout
+- UI system and Font Rendering
+- Separate Init Stage to make it more flexible 
 
 ## Case Study
 There is a small framework for D3D12 in [DeferredTexturing](https://github.com/TheRealMJP/DeferredTexturing) in github.
