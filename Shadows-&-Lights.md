@@ -23,4 +23,10 @@ So how to generate "Light info" for each tile efficiently ?
 - There is a similar implementation in Forward Rendering on github called [Forward-Plus-Renderer](https://github.com/bcrusco/Forward-Plus-Renderer)
   - I have not read its code and play the demo.
 - How to solve **Depth Discontinuities** ? It causes false-positive test result and waste bandwidth.
+
+## Shadow Technique Compare
+- The blog [shadow-maps](https://mynameismjp.wordpress.com/2013/09/10/shadow-maps/) is a very good article. It gives a good summary about main stream shadow technique. 
+  - How to optimize Cascade Shadow Map 
+  - Shadow Map filter
+  - Shadow Bias
  
