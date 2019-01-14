@@ -86,3 +86,5 @@ void Initialize(D3D_FEATURE_LEVEL minFeatureLevel, uint32 adapterIdx)
 [Compare Visual Studio 2017 IDEs](https://visualstudio.microsoft.com/vs/compare/)
 https://www.reddit.com/r/pcmasterrace/comments/433c5x/can_someone_explain_lod_bias_texture_filtering/
 -->
+
+- [mitsuba](https://mynameismjp.wordpress.com/2015/04/04/mitsuba-quick-start-guide/)
