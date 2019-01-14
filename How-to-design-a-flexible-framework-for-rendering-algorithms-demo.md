@@ -57,6 +57,20 @@ I would give a review and hope to learn something.
   - The main data type is [CompiledShaderPtr](https://github.com/TheRealMJP/DeferredTexturing/blob/master/SampleFramework12/v1.01/Graphics/ShaderCompilation.h#L89)
 
 <!--
+- Module Init Stage: Shader Permutation, Resource Initialize, Resource bindings by Root Signature.
+- PSO Creation: create all needed PSO, it based on init stage(shader object and resource bindings).
+
+- Other Utilities between them.
+
+- PSO Destruction: It is the oppose side to PSO Creation. Deferred way is preferred.
+- Module Shutdown: It is to destroy Root Signature Object.
+
+- Sky Rendering
+- Post Process: Temp Render Targets maintain
+
+-->
+
+<!--
 /// Create Device & Check Feature Requirements
 /// Create "Command Allocator" and "Main Command List" and "Main Command Queue"
 /// Initialize "Fence"
