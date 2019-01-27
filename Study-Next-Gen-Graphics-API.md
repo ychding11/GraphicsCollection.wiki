@@ -156,11 +156,20 @@
     - The command allocator object corresponds to the underlying allocations in which GPU commands are stored. It is GP-Buffer in NV GPU.
     - [ID3D12CommandAllocator can be reused](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/nn-d3d12-id3d12commandallocator).
 
-## Resources
-- Resources in D3D12 is grouped into 3 categories: committed, placed, reserved. I feel memory management in D3D12 is a little complicated.
-- committed resource has both VA and PA. It is the common one since DX9.
-- placed resource is a pointer to a certain region of a heap. Is it a GPU pointer or CPU pointer ?
-- reserved resource has its own unique GPU virtual address space. It is hard to understand.
+## Resources Binding Model
+- Resources in D3D12 is created from 3 categories: committed, placed, reserved. I feel resource creation in D3D12 is a little complicated. For example, heap description and resource state.
+  - committed resource has both VA and PA. It is the common one since DX9.
+  - placed resource is a pointer to a certain region of a heap. [id3d12heap](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/nn-d3d12-id3d12heap)
+  - reserved resource has its own unique GPU virtual address space. It is hard to understand.
+
+- A descriptor is a small block of data that **fully describes an object to the GPU** . It is a GPU specific opaque format. 
+  - SRVs, UAVs, CBVs and Samplers, they are descriptor. 
+  - It resembles resource view object in concept in old API.
+- A descriptor handle is the unique address of the descriptor. similar to a pointer, but is opaque as its implementation is hardware specific. 
+- The handle is unique across descriptor heaps
+- Null descriptors and Default descriptors [descriptors overview](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/descriptors-overview)
+
+Descriptors are of varying size, 
 
 # Blogs for Other Graphic API
 - [directx-12 overview](https://blogs.msdn.microsoft.com/directx/2014/03/20/directx-12/)
