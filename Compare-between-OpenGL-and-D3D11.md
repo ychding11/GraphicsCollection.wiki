@@ -1,18 +1,16 @@
-- There is an `UnorderedAccessView` in D3D11 Compute Shader. What's the corresponding type for OpenGL Compute Shader?
-  - SSBO in OpenGL?
-  - Is there `Shader Resource View` concepts in OpenGL? For example, a single Texture objects and attached with multiple view. How does OpenGL handle this issue?
-- [RWTexture2D](https://docs.microsoft.com/zh-cn/windows/desktop/direct3dhlsl/sm5-object-rwtexture2d) object is a UAV-type object in HLSL.
+- **Resouce** and **Resource View** in D3D to handle a resource for different use.
+  - For example, **UAV** and **SRV**.  SSBO ?
+  - How does OpenGL support this flexibility Both in API and shading language ?  For Example [RWTexture2D](https://docs.microsoft.com/zh-cn/windows/desktop/direct3dhlsl/sm5-object-rwtexture2d) object is a UAV-type object in HLSL.
   - One Texture object can have multiple view(UAV, SRV) in D3D11. 
-  - How does OpenGL handle this issue? **SSBO**? **UBO**? **Texture Object**?
-- How does **3D Library** bind GPU Resources to a certain GPU Stage?
+- How does **Graphic API** bind GPU Resources to a certain GPU Stage ? I mean the **Resource Binding Model** difference.
 - How to copy multi-sampled resources in D3D11 and OpenGL?
-  - How does D3D11 and OpenGL abstract multi-sampled Resources?
-  - So multi-sampled Resource is much larger in DRAM compared with single-sampled resource with identical format?
-  - How to handle the request which copy multiple-sampled resource into single sampled resource?
+  - How does D3D and OpenGL represent multi-sampled Resources ? I mean how to create and manipulate  the resource.
+  - Multi-sampled Resource is much larger in DRAM compared with single-sampled resource with the same format ?
+  - How to copy multiple sampled resource into single sampled resource ? Who is responsible for resolving Multi-sampled Texture, Graphics API or Programmer ?
 # Vertex Stage
 ## Vertex Format & Buffer storage
-- [Vertex_Specification@khronos.org](https://www.khronos.org/opengl/wiki/Vertex_Specification)
-  - Good material about VAO which handles vertex fromat and its attribute buffer.
+- OpenGL uses VAO to Handle vertex format and its attribute buffer. Read [Vertex_Specification@khronos.org](https://www.khronos.org/opengl/wiki/Vertex_Specification) for details.
+
 ## Record for OpenGL FrameBuffer Object
 - How to understand the GL context is bound to the **default framebuffer** ?
   - window-system provides default framebuffer. 
