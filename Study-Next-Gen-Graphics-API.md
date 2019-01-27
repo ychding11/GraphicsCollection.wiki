@@ -161,15 +161,26 @@
   - committed resource has both VA and PA. It is the common one since DX9.
   - placed resource is a pointer to a certain region of a heap. [id3d12heap](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/nn-d3d12-id3d12heap)
   - reserved resource has its own unique GPU virtual address space. It is hard to understand.
-
+### GPU recognize the resource
 - A descriptor is a small block of data that **fully describes an object to the GPU** . It is a GPU specific opaque format. 
   - SRVs, UAVs, CBVs and Samplers, they are descriptor. 
   - It resembles resource view object in concept in old API.
 - A descriptor handle is the unique address of the descriptor. similar to a pointer, but is opaque as its implementation is hardware specific. 
-- The handle is unique across descriptor heaps
+  - The handle is unique across descriptor heaps
 - Null descriptors and Default descriptors [descriptors overview](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/descriptors-overview)
-
-Descriptors are of varying size, 
+- The primary purpose of a descriptor heap is to encompass the bulk of memory allocation required for storing the descriptor specifications of object types that shaders reference for as large of a window of rendering as possible.
+- CBV, UAV and SRV entries can be in the same descriptor heap.
+- Samplers entries cannot share a heap with CBV, UAV or SRV entries. 
+- These heaps are shared between both the graphics and compute pipelines
+- Descriptor heaps can only be edited immediately by the CPU, there is no option to edit a descriptor heap by the GPU.
+- Direct3D 12 does require the use of descriptor heaps, there is no option to put descriptors anywhere in memory.
+- On some hardware, switch descriptor heap can be an expensive operation, requiring a GPU stall to flush all work that depends on the currently bound descriptor heap. 
+- Descriptors are of varying size, 
+- Descriptors get bound to the pipeline by having their contents recorded directly into the command list. These heaps are always non-shader visible.
+  - Render Target Views (RTVs)
+  - Depth Stencil Views (DSVs)
+  - Stream Output Views (SOVs)
+  - Index Buffer Views (IBVs) and Vertex Buffer Views (VBVs) are passed directly to API methods, and do not have specific heap types.
 
 # Blogs for Other Graphic API
 - [directx-12 overview](https://blogs.msdn.microsoft.com/directx/2014/03/20/directx-12/)
