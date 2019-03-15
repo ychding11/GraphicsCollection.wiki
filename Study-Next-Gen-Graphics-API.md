@@ -51,11 +51,18 @@
 - Share the same definitions between Metal and Metal Shading Language.
 - How is MSL compiled and linked ? 
     - Metal provides no APIs to do this, instead, it depends on external tools to compile and archive them as a library.
-    - These tools are integrated with Xcode.
-    - After library archived, Create a Default Library from Device by API **newDefaultLibrary** . 
-    - Then Pick Shader Function from it.
+    - These tools are integrated with Xcode. After archived, Create a Default Library from Device by API **newDefaultLibrary** . Then Pick Shader Function from within it.
 - Compared with OGL and D3D11, Metal gives less control, is that a good thing ?
-
+- MTLFunction
+  - A handle to to intermediate Metal Shading code.
+  - Storing informations of intermediate code, such as function type, vertex attribute.
+  - message newArgumentEncoderWithBufferIndex: 
+    - Used to create an Argument Buffer Encoder to encode arguments into a MTLBuffer at a certain binding point, the layout of the encoded Buffer is identical to that in Metal Shading Code.
+  - MTLFunction is something like a bridge between Metal Shading Code and Objective-C.
+  - There is **NO** such mechanism in D3D11.
+  - **MTLArgumentEncoder** This type maybe tightly coupled with MTLFunction
+    - Encode Resource bindings and Store them in an Argument Buffer(MTLBuffer).
+    - Supported bings: Buffer, Texture, Sampler, Render Pipe State, Constant Data, ICB.
 - MTLFunctionConstantValues
   - control function by a dynamic way. CPU manipulates GPU resources.
 
@@ -71,22 +78,11 @@
     - So there is an encoder helping to encode those bindings into Argument Buffer.
   - **There is no corresponding in D3D11** ?
 
-- MTLFunction
-  - A handle to to intermediate Metal Shading code.
-  - Storing informations of intermediate code, such as function type, vertex attribute.
-  - message newArgumentEncoderWithBufferIndex: 
-    - Used to create an Argument Buffer Encoder to encode arguments into a MTLBuffer at a certain binding point, the layout of the encoded Buffer is identical to that in Metal Shading Code.
-  - MTLFunction is something like a bridge between Metal Shading Code and Objective-C.
-  - There is **NO** such mechanism in D3D11.
-  - **MTLArgumentEncoder** This type maybe tightly coupled with MTLFunction
-    - Encode Resource bindings and Store them in an Argument Buffer(MTLBuffer).
-    - Supported bings: Buffer, Texture, Sampler, Render Pipe State, Constant Data, ICB.
-
 ## GPU Work Submission
 - **Command Queue**
   - It is **a little** like **Device Context** in D3D11.
   - It is thread safe, much fit for multi-threading environment.
-  - Command Buffer can encoded by different encoders serially, So a Command Buffer may contain render commands, compute command, blit command ? 
+  - Command Buffer can encoded by different encoders serially, So a Command Buffer may contain render commands, compute commands, blit commands ? 
 - **Command Buffer**
   - It encodes and packs "GPU Commands" explicitly by a "Command Encoder".
   - Each thread can have its own "Command Buffer" and operates on it.
@@ -119,8 +115,7 @@
       - D3D11 binds different Shader objects to Device Context at run time.
   - Vertex layout description, 
   - Rasterizer sample count For MSAA
-  - color attachment description array, depth format, stencil format
-    - D3D11 use Resource View to set format.
+  - color attachment description array, depth format, stencil format. D3D11 use Resource View to set format.
   - Tessellation related settings.
   - MTLPipelineBufferDescriptorArray, what is this ?
 
@@ -128,7 +123,7 @@
   - create **MTLDepthStencilState** object from device by newDepthStencilStateWithDescriptor
     - depthWriteEnabled
     - depthCompareFunction
--  Why not include MTLDepthStencilState in MTLRenderPipelineState ? 
+  -  Why not include MTLDepthStencilState in MTLRenderPipelineState ? 
 
 ## Present Rendering Result in Metal
 - How to present rendering results in Metal ?
