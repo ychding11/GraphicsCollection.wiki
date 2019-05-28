@@ -1,8 +1,8 @@
 # Metal
-- Metal explicitly divides GPU job into three categories: Render, Compute, Copy. It is more fit Modern GPU arch.
+- Metal explicitly divides GPU work into three categories: Render, Compute and Copy. It is more fit Modern GPU arch.
 - How about state query of rendering and computing ? Is there explicit  APIs to do that ?
 - How about Geometry Shader in Metal ?
-- Metal puts GPU works into two categories: Vertex and Pixel, much like GPU Hardware does, Vertex work and Screen work.
+- Metal puts Rendering into two categories: Vertex and Pixel, much like GPU Hardware does, Vertex Space and Screen Space.
 - Can Metal make Compute easy to use in Rendering ? Case by Case talk.
 
 ## Resources
@@ -36,14 +36,14 @@
   > Each image in a texture is a 1D, 2D, 2DMultisample, or 3D image. The texture contains one or more images arranged in a mipmap stack. If there are multiple mipmap stacks, each one is referred to as a slice of the texture. 1D, 2D, 2DMultisample, and 3D textures have a single slice. In 1DArray and 2DArray textures, every slice is an array element. A Cube texture always has 6 slices, one for each face. In a CubeArray texture, each set of six slices is one element in the array.    
   - Create with a MTLTextureDescriptor. Create with new storage,
   - MTLTexture has a MTLBuffer object inside. We can create a texture view for buffer.
-  - Support Buffer sharing across address space. Is that possible in D3D11 D3D12 ?
-  - Framebuffer only texture, Textures obtained from CAMetalDrawables.
   - Create new MTLTexture Object sharing storage with different pixel format.
-  - MTLTextureUsage determines how the texture be used ? read in shader, write in shader, or as a render target.
+  - Support Buffer sharing across address space. Is that possible in D3D11 D3D12 ?
+  - Framebuffer only texture, obtained from CAMetalDrawables. It only exist in Metal. There is NO such concept in D3D. It can only be used as a render target. 
+  - MTLTextureUsage determines how the resource be used: read in shader, write in shader and as render target.
   - Read and Write for MTLTexture from CPU , **are map and unmap operation need **? 
-    - In Metal, Blit Command can do Texture Copy in GPU. In D3D11, It do this by a single API call.
-    - In Metal, Create Texture from an Image on disk is done by MTKTextureLoader. So MTKTextureLoader will be included if other framework wants to integrate Metal ?
-- 2DMultisample Texture, There are counterpart in D3D. 
+  - In Metal, Blit Command can do Texture Copy. In D3D11, It do this by a single API call.
+  - In Metal, Create Texture from an Image on disk is done by MTKTextureLoader. So MTKTextureLoader will be included if other framework wants to integrate Metal ?
+- 2DMultisample Texture, There are counterparts in D3D. 
   - Is it required to resolve MSAA texture before copy it into non-MSAA texture. How does Metal resolve MSAA ? By API ? By Custom ?
   - IOSurface compatitable
 
@@ -87,35 +87,35 @@
   - It encodes and packs "GPU Commands" explicitly by a "Command Encoder".
   - Each thread can have its own "Command Buffer" and operates on it.
   - It has a **addCompletedHandler** interface to add call back function when command buffer completed execution.
-  - Can **Command Buffer** be reused after submitted ?
-- **Render Command Encoder**
-  - Mostly it is used to describe GPU commands it can encode.
-  - It is created from Command Buffer with a Render Pass descriptor. But for Compute and Blit command, There is no such constraints, because they are independent of Rendering.
-  - GPU command Examples:
-    - Contains an implicit "ClearColor" command.
-    - Set "Render Pipe State",  Set Textures
-    - Set Buffers and Update buffers for Vertex and Fragment
-  - Command Encoder is 1:1 map to "A Render Pass". 
-    - There is no a Metal class or protocol to describe Render Pass. It is more a concepts than others in Rendering.
+  - Can **Command Buffer** be reused after submitted ? It seems not.
+- **Command Encoder**
+  - It is used to encode GPU commands into buffer.
+  - Render Command Encoder is created from Command Buffer by a Render Pass descriptor.
+  - Compute and Blit command Encoder, there is no such constraints, because they are independent of Rendering.
+  - Render Command Encoder is 1:1 map to "A Render Pass". 
+  - Render Command Encoder can only be created serially except of Parallel Render command Encoder. That is before end encoding one you cannot create a new one.
+    - create encoder
+    - encoder GPU commands
+    - endEncoding
+  - Render Command Encoder contains an implicit "ClearColor" command.
 - **MTLRenderPassDescriptor**
   - It is used to create "Render Command Encoder" from commandBuffer by renderCommandEncoderWithDescriptor
-  - It is a description of output of the Render Pass, it is **NOT** present in D3D11.
+  - It is a description of output of a Render Pass. There is **NO** counterpart in D3D11.
   - What role does it play in rendering process ?
-    - It contains a set of attachments that are rendering target. color attachment array , depth and stencil attachment. 
-    - Sample position operations of Multi-Sample technique.  Does D3D provide API to do these things ?
+    - It contains color attachment array, depth attachment and stencil attachment. 
+    - Sample position operations of Multi-Sample technique. It gives a way to do custom MSAA. Does D3D provide API to do these things ? 
     - Layered Rendering, Tile Shading 
     - Visibility Result buffer. How this buffer is written and queried ?
-
 ## Render Pipeline State (PSO) in Metal
-- **MTLRenderPipelineDescriptor** && **MTLRenderPipelineState** 
-  - It is used to create MTLRenderPipelineState object from device by calling *newRenderPipelineStateWithDescriptor*
-  - Vertex shader function and Fragment shader function. How about Shader for tessellation and geometry stage ?
-    - It is different from D3D11. 
-      - D3D11 first compiles source code into byte code, then generates shader objects from byte code.
-      - D3D11 binds different Shader objects to Device Context at run time.
-  - Vertex layout description, 
+- **MTLRenderPipelineDescriptor** is used to create MTLRenderPipelineState object from device
+  - calling *newRenderPipelineStateWithDescriptor* to create **MTLRenderPipelineState** .
+  - Vertex function, Fragment function. How about tessellation and geometry stage ?
+      - D3D11 compiles source code into byte code, then generates shader objects from byte code.
+      - D3D11 binds different Shader objects to  different stages at run time.
+  - Vertex layout description
   - Rasterizer sample count For MSAA
-  - color attachment description array, depth format, stencil format. D3D11 use Resource View to set format.
+  - color attachment description array, depth format, stencil format. 
+    - D3D11 use Resource View: RTV, DSV, SRV / CBV / UAV.
   - Tessellation related settings.
   - MTLPipelineBufferDescriptorArray, what is this ?
 
