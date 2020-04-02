@@ -40,16 +40,16 @@ struct DrawArgs
 };
 ```
 
-# Note about "Interactive Indirect Illumination Using Voxel Cone Tracing"
-  Indirect illumination is an important element for realistic rendering. But it is expensive and it highly dependent on the complexity of the scene and that of the BRDF of surfaces.
+# Note about Paper "Interactive Indirect Illumination Using Voxel Cone Tracing"
+  Indirect illumination is an important element for realistic rendering. It is expensive and highly dependent on the complexity of the scene and BRDFs of surfaces in the scene.
 - Two Elements of the algorithms:
   - hierarchical voxel octree representation generated and updated on the fly from a regular scene mesh 
   - approximate voxel cone tracing that allows for a fast estimation of the visibility and incoming energy
-- Additional positive property of the algorithms:
-  - an almost scene-independent performance
-  - octree-voxelization scheme can handle mplex scenes with dynamic content
+- Additional properties of the algorithms:
+  - almost scene-independent performance
+  - octree-voxelization scheme can handle complex scenes with dynamic contents
   - voxel cone tracing can efficiently estimate Ambient Occlusion
-  - avoids costly precomputation steps
+  - avoid costly pre-computation steps
   - not restricted to low-frequency illumination     
 ## overview
 - The approach is built upon a **pre-filtered hierarchical voxel representation** of the scene geometry. It is stored in GPU in form of **dynamic sparse voxel octree**.
