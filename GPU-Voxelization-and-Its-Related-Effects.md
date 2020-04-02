@@ -15,13 +15,13 @@
  
 ## GPU Voxelization   
 ### Voxel Representation
-According to [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization), Positive of Voxel Representation is summarized as following.
-- A voxel representation has **spatial data** as opposed to conventional rasterization which just has depth value.
+According to [basics-of-gpu-voxelization@developer.nvidia.com](https://developer.nvidia.com/content/basics-gpu-voxelization), Voxel Representation has following advantages.
+- A voxel representation holds **spatial data** as opposed to conventional rasterization which just has depth value.
 - A voxelized scene can be easily traversed spatially. It enables rendering techniques requiring spatial data such as **indirect illumination**, **ambient occlusion** and **volumetric light shafts**. 
 - It is also possible to utilize voxel information to make other effects. 
 - For any ideas which could make use of coarse **spatially organized information** of a scene, voxel representation is worth considering.
 
-### Visualize Vexel 
+### Visualize Voxel 
 This [post](http://www.alexandre-pestana.com/voxel-visualization-using-drawindexedinstancedindirect/) is a good material to read. It uses **DrawIndexedInstanced()** to visualize all "non-empty" voxel by a single draw call. So it can also be regarded as an usage demo for **DrawIndexedInstanced()**.
 - Create D3D11 buffer with flag **D3D11_RESOURCE_MISC_DRAWINDIRECT_ARGS**.
 - Create a UAV for *draw indirect argument buffer*, in order to access it in Compute Shader.
