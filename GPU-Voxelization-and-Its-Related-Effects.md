@@ -1,5 +1,5 @@
 ## GLOBAL ILLUMINATION
-- How to handle dynamic scene at real time ?
+- How to handle dynamic scene real-time ?
 - How to handle Compute power constraint to make it "Real Time" ?
 - How to make it "Physically real" ?
 - There are well established **off-line solutions** for accurate global-illumination computation such as **path tracing**, or **photon mapping** . They cannot  achieve real-time performance even with optimizations.
