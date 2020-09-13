@@ -7,9 +7,9 @@
 
 ## Resources
 ### MTLBuffer
- - store **unformatted** data accessible to GPU.
- - Metal creates Buffer with storage option: Shared, Managed and Private. There is NO Buffer Usage in Metal. How does Metal exploit Buffer performance by its Usage ?  Does this mean MTLBuffer supports all access, you can read, write and update at your will ?
-- There is NO so called "Resources view" in Metal, Metal directly bind Buffers to GPU slots. It seems simpler than D3D. 
+ - It is used to store **unformatted** data accessible to GPU.
+ - Metal creates Buffer with storage option: Shared, Managed and Private. There is NO Buffer Usage in Metal. How does Metal exploit Buffer performance by its Usage ?  Does this mean MTLBuffer supports all access, you can read, write and update at your will ? I think those hint can be found in Metal Shading language.
+- There is NO so called "Resources view" in Metal, Metal directly bind Buffers to GPU slots. It is simpler than those in D3D & Vulkan. 
   - Why dose Microsoft not choose this way ?  Does this have performance overhead ? 
   - How to understand **MTLBuffer Address** ? Any way to map directly to "VGA" ? Or is there "VGA" in Metal ?
   - How about Constant Buffer in Metal ?  There is no explicit API to do that. Does this mean a performance loss ? immutable and mutable, performance concern.
