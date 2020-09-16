@@ -179,6 +179,7 @@
   - Stream Output Views (SOVs)
   - Index Buffer Views (IBVs) and Vertex Buffer Views (VBVs) are passed directly to API methods, and do not have specific heap types.
 
+***
 # Blogs for Other Graphic API
 - [directx-12 overview](https://blogs.msdn.microsoft.com/directx/2014/03/20/directx-12/)
 - [root-signatures-dx12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/root-signatures)
@@ -186,8 +187,4 @@
 - [commandlistapproaching-zerodriveroverhead](https://www.slideshare.net/tlorach/opengl-nvidia-commandlistapproaching-zerodriveroverhead)
 ***
 
-***
 
-***
-
-***
