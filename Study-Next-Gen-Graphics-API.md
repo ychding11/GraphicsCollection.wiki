@@ -1,4 +1,4 @@
-# Metal
+# [Metal](https://developer.apple.com/documentation/metal?language=objc)
 - Metal explicitly divides GPU work into three categories: Render, Compute and Copy. It is more fit Modern GPU arch.
 - How about state query of rendering and computing ? Is there explicit  APIs to do that ?
 - How about Geometry Shader in Metal ?
@@ -6,7 +6,7 @@
 - Can Metal make Compute easy to use in Rendering ? Case by Case talk.
 
 ## Resources
-### MTLBuffer
+### [MTLBuffer](https://developer.apple.com/documentation/metal/mtlbuffer?language=objc)
  - It is used to store **unformatted** data accessible to GPU.
  - Metal creates Buffer with storage option: Shared, Managed and Private. There is NO Buffer Usage in Metal. How does Metal exploit Buffer performance by its Usage ?  Does this mean MTLBuffer supports all access, you can read, write and update at your will ? I think those hint can be found in Metal Shading language.
 - There is NO so called "Resources view" in Metal, Metal directly bind Buffers to GPU slots. It is simpler than those in D3D & Vulkan. 
@@ -21,15 +21,15 @@
 - How about "Structed Buffer" and "Byte address buffer" in Metal ?  These type are explicitly supplied in D3D.
 - How about "Unordered Access View" used in Compute Shader in D3D11 ?  Does that mean all MTLBuffer support out of order accessing ?
 
-### MTLHeap  
-- MTLHeap and MTLDevice all have newBufferWithLength interface
+### [MTLHeap](https://developer.apple.com/documentation/metal/mtlheap?language=objc)  
+- MTLHeap and MTLDevice all have **newBufferWithLength()** interface
   - It requires a descriptor to Create a MTLHeap from Device, There is no such requirements for MTLBuffer.
   - What is difference between them ?
     - MTLHeap is only target against a certain GPU, can be cached by CPU. Seems accessible by both GPU and CPU.
     - MTLHeap is used to allocate Buffers and Textures. So It focused on block memory management.
   - MTLHeap is much like D3D11Buffer accessible by both GPU and CPU depending on memory usage.
   - MTLHeap can improve memory efficiency.
-  - MTLResourceOptions in Metal is like Memory Usage in D3D11
+  - [MTLResourceOptions](https://developer.apple.com/documentation/metal/mtlheap/3131685-resourceoptions?language=objc) in Metal is like Memory Usage in D3D11
 
 ## MTLTexture
 - Storing formatted image data accessible to the GPU. Following is good comments in metal code.    
@@ -48,14 +48,16 @@
   - IOSurface compatitable
 
 ## Metal Shading Language
-- Share the same definitions between Metal and Metal Shading Language.
+- Share the same definitions between Metal CPU code and Metal Shading Language(GPU code).
 - How is MSL compiled and linked ? 
-    - Metal provides no APIs to do this, instead, it depends on external tools to compile and archive them as a library.
-    - These tools are integrated with Xcode. After archived, Create a Default Library from Device by API **newDefaultLibrary** . Then Pick Shader Function from within it.
+    - Metal provides no explicit compile APIs to do this, instead, it uses external tools to compile and archive them as a shader library.
+    - These tools are integrated into Xcode. After archived, Create a Default Library from Device by API **newDefaultLibrary** .
+    - Then Pick Shader Function from within it.
+    - You can also create shader library from source code directly, shader compiling is implicitly expressed here. 
 - Compared with OGL and D3D11, Metal gives less control, is that a good thing ?
-- MTLFunction
-  - A handle to to intermediate Metal Shading code.
-  - Storing informations of intermediate code, such as function type, vertex attribute.
+- [MTLFunction](https://developer.apple.com/documentation/metal/mtlfunction?language=objc)
+  - A handle to to compiled intermediate Metal Shading code.
+  - It contains information of intermediate byte code, function type, vertex attribute and so on.
   - message newArgumentEncoderWithBufferIndex: 
     - Used to create an Argument Buffer Encoder to encode arguments into a MTLBuffer at a certain binding point, the layout of the encoded Buffer is identical to that in Metal Shading Code.
   - MTLFunction is something like a bridge between Metal Shading Code and Objective-C.
@@ -67,16 +69,21 @@
   - control function by a dynamic way. CPU manipulates GPU resources.
 
 ## Indirect Command Buffer
-- MTLIndirectCommandBuffer
+- [MTLIndirectCommandBuffer](https://developer.apple.com/documentation/metal/mtlindirectcommandbuffer?language=objc)
   - It is a GPU Device Resource, It is neither different from MTLBuffer nor MTLTexture.
-  - It stores encoded GPU Commands.
+  - It stores encoded GPU Commands by CPU or GPU
     - They are **Indirect Commands**, represented by Metal class **MTLIndirectRenderCommand**.
     - These commands are executed from Compute Shader. So GPU can issue draw calls by itself in this way.
-- Argument Buffer
+## New Resource Binding through buffer
+- [Argument Buffer](https://developer.apple.com/documentation/metal/buffers/about_argument_buffers?language=objc)
   - A MTLBuffer is used to reduce CPU overhead of binding resources by different API calls.
-  - It stores resource bindings of Buffers, textures and samplers.
-    - So there is an encoder helping to encode those bindings into Argument Buffer.
-  - **There is no corresponding in D3D11** ?
+  - It stores resource bindings of Buffers, textures, samplers and inlined constant data by a [MTLArgumentEncoder](https://developer.apple.com/documentation/metal/mtlargumentencoder?language=objc).
+- benefits by this "resource binding"
+  > The main benefit of using argument buffers is to reduce the overhead incurred by assigning the same multiple resources to individual indices of the same function argument table. This is particularly beneficial for resources that do not change from frame to frame, because they can be assigned to an argument buffer once and reused many times.
+
+  > Finally, argument buffers allow resources to be indexed dynamically at function execution time by greatly increasing the limit on the number of resources that can be placed inside them.
+***
+
 
 ## GPU Work Submission
 - **Command Queue**
@@ -177,3 +184,10 @@
 - [root-signatures-dx12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/root-signatures)
 - [gpu-driven-rendering](http://on-demand.gputechconf.com/gtc/2016/presentation/s6138-christoph-kubisch-pierre-boudier-gpu-driven-rendering.pdf)
 - [commandlistapproaching-zerodriveroverhead](https://www.slideshare.net/tlorach/opengl-nvidia-commandlistapproaching-zerodriveroverhead)
+***
+
+***
+
+***
+
+***
