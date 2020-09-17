@@ -114,17 +114,19 @@
     - Layered Rendering, Tile Shading 
     - Visibility Result buffer. How this buffer is written and queried ?
 ## Render Pipeline State (PSO) in Metal
-- **MTLRenderPipelineDescriptor** is used to create MTLRenderPipelineState object from device
+- [MTLRenderPipelineDescriptor](https://developer.apple.com/documentation/metal/mtlrenderpipelinedescriptor?language=objc) is used to create MTLRenderPipelineState object from device. It configures the render pipe state used in a render pass.
   - calling *newRenderPipelineStateWithDescriptor* to create **MTLRenderPipelineState** .
   - Vertex function, Fragment function. How about tessellation and geometry stage ?
       - D3D11 compiles source code into byte code, then generates shader objects from byte code.
       - D3D11 binds different Shader objects to  different stages at run time.
-  - Vertex layout description
+  - Vertex attribute layout
   - Rasterizer sample count For MSAA
   - color attachment description array, depth format, stencil format. 
     - D3D11 use Resource View: RTV, DSV, SRV / CBV / UAV.
-  - Tessellation related settings.
-  - MTLPipelineBufferDescriptorArray, what is this ?
+  - Tessellator state settings.
+  - [MTLPipelineBufferDescriptorArray](https://developer.apple.com/documentation/metal/mtlpipelinebufferdescriptorarray?language=objc)
+    - An array of pipeline buffer descriptor objects to specify the mutuality of buffers used in pipe.
+    - Maybe it is a performance hint. 
 
 - **MTLDepthStencilDescriptor && MTLDepthStencilState** 
   - create **MTLDepthStencilState** object from device by newDepthStencilStateWithDescriptor
