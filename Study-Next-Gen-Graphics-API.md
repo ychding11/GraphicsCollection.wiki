@@ -155,31 +155,32 @@
     - The command allocator object corresponds to the underlying allocations in which GPU commands are stored. It is GP-Buffer in NV GPU.
     - [ID3D12CommandAllocator can be reused](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/nn-d3d12-id3d12commandallocator).
 
-## Resources Binding Model
-- Resources in D3D12 is created from 3 categories: committed, placed, reserved. I feel resource creation in D3D12 is a little complicated. For example, heap description and resource state.
+## GPU Resources & Binding Model
+- Resources in D3D12 is created from 3 categories: committed, placed, reserved. GPU resource creation in D3D12 is more complicated than Metal. For example, resource state.
   - committed resource has both VA and PA. It is the common one since DX9.
-  - placed resource is a pointer to a certain region of a heap. [id3d12heap](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/nn-d3d12-id3d12heap)
+  - placed resource is a pointer to a certain region of a [heap](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/nn-d3d12-id3d12heap)
   - reserved resource has its own unique GPU virtual address space. It is hard to understand.
-### GPU recognize the resource
+### Resource descriptor & descriptor Heap
 - A descriptor is a small block of data that **fully describes an object to the GPU** . It is a GPU specific opaque format. 
-  - SRVs, UAVs, CBVs and Samplers, they are descriptor. 
-  - It resembles resource view object in concept in old API.
+  - SRVs, UAVs, CBVs and Samplers, they are [descriptor](https://docs.microsoft.com/en-us/windows/win32/direct3d12/descriptors-overview). 
+  - It resembles resource view object in old API such as DX11.
 - A descriptor handle is the unique address of the descriptor. similar to a pointer, but is opaque as its implementation is hardware specific. 
-  - The handle is unique across descriptor heaps
-- Null descriptors and Default descriptors [descriptors overview](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/descriptors-overview)
+  - The handle is unique across descriptor heaps.
+  - Is it a GPU address or CPU address ?
+- Null descriptors and Default descriptors, See [descriptors overview](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/descriptors-overview)
 - The primary purpose of a descriptor heap is to encompass the bulk of memory allocation required for storing the descriptor specifications of object types that shaders reference for as large of a window of rendering as possible.
+- descriptor heap is stored in a CPU writable memory, typically a GPU memory or system memory.
 - CBV, UAV and SRV entries can be in the same descriptor heap.
-- Samplers entries cannot share a heap with CBV, UAV or SRV entries. 
-- These heaps are shared between both the graphics and compute pipelines
+- Samplers entries cannot share a heap with CBV, UAV or SRV entries. Most GPU handle texture sampler and other memory access in a different way on hardware. These descriptor handles are all [shader visible](https://docs.microsoft.com/en-us/windows/win32/direct3d12/shader-visible-descriptor-heaps)
 - Descriptor heaps can only be edited immediately by the CPU, there is no option to edit a descriptor heap by the GPU.
 - Direct3D 12 does require the use of descriptor heaps, there is no option to put descriptors anywhere in memory.
 - On some hardware, switch descriptor heap can be an expensive operation, requiring a GPU stall to flush all work that depends on the currently bound descriptor heap. 
 - Descriptors are of varying size, 
-- Descriptors get bound to the pipeline by having their contents recorded directly into the command list. These heaps are always non-shader visible.
-  - Render Target Views (RTVs)
-  - Depth Stencil Views (DSVs)
+- Descriptors get bound to the pipeline by having their contents recorded directly into the command list. These heaps are always shader invisible.
+  - Render Target Views (RTVs) Depth Stencil Views (DSVs)
   - Stream Output Views (SOVs)
-  - Index Buffer Views (IBVs) and Vertex Buffer Views (VBVs) are passed directly to API methods, and do not have specific heap types.
+  - Index Buffer Views (IBVs) Vertex Buffer Views (VBVs).
+ They are passed directly to API methods, and do not have specific heap types.
 
 ***
 # Blogs for Other Graphic API
