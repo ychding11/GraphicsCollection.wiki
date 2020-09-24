@@ -156,6 +156,7 @@
     - [ID3D12CommandAllocator can be reused](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/nn-d3d12-id3d12commandallocator).
 
 ## GPU Resources & Binding Model
+---
 - Resources in D3D12 is created from 3 categories: committed, placed, reserved. GPU resource creation in D3D12 is more complicated than Metal. For example, resource state.
   - committed resource has both VA and PA. It is the common one since DX9.
   - placed resource is a pointer to a certain region of a [heap](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/nn-d3d12-id3d12heap)
@@ -165,22 +166,22 @@
   - SRVs, UAVs, CBVs and Samplers, they are [descriptor](https://docs.microsoft.com/en-us/windows/win32/direct3d12/descriptors-overview). 
   - It resembles resource view object in old API such as DX11.
 - A descriptor handle is the unique address of the descriptor. similar to a pointer, but is opaque as its implementation is hardware specific. 
-  - The handle is unique across descriptor heaps.
-  - Is it a GPU address or CPU address ?
+  - The handle is unique across descriptor heaps. It has both a GPU handle and a CPU handle for API setting & root parameter setting.
 - Null descriptors and Default descriptors, See [descriptors overview](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/descriptors-overview)
-- The primary purpose of a descriptor heap is to encompass the bulk of memory allocation required for storing the descriptor specifications of object types that shaders reference for as large of a window of rendering as possible.
+- A descriptor heap is to encompass the bulk of memory allocation required for storing the descriptor specifications of object types that shaders reference for as large of a window of rendering as possible.
 - descriptor heap is stored in a CPU writable memory, typically a GPU memory or system memory.
-- CBV, UAV and SRV entries can be in the same descriptor heap.
-- Samplers entries cannot share a heap with CBV, UAV or SRV entries. Most GPU handle texture sampler and other memory access in a different way on hardware. These descriptor handles are all [shader visible](https://docs.microsoft.com/en-us/windows/win32/direct3d12/shader-visible-descriptor-heaps)
+- CBV, UAV and SRV entries can be in the same descriptor heap. Samplers entries cannot share a heap with CBV, UAV or SRV entries. That is because most GPU handle texture sampler and other memory access in a different way on hardware. These descriptor handles are all [shader visible](https://docs.microsoft.com/en-us/windows/win32/direct3d12/shader-visible-descriptor-heaps) resource.
+- D3D12 requires the use of descriptor heaps, there is no option to put descriptors anywhere in memory.
 - Descriptor heaps can only be edited immediately by the CPU, there is no option to edit a descriptor heap by the GPU.
-- Direct3D 12 does require the use of descriptor heaps, there is no option to put descriptors anywhere in memory.
-- On some hardware, switch descriptor heap can be an expensive operation, requiring a GPU stall to flush all work that depends on the currently bound descriptor heap. 
+- On some hardware, It is an expensive operation to switch descriptor heap. It requires a GPU stall to flush all work that depends on the currently bound descriptor heap. 
 - Descriptors are of varying size, 
-- Descriptors get bound to the pipeline by having their contents recorded directly into the command list. These heaps are always shader invisible.
+- Some descriptors bind to pipeline by recording directly into command list through APIs Not by root signature. These resources are always shader invisible. They are:    
   - Render Target Views (RTVs) Depth Stencil Views (DSVs)
   - Stream Output Views (SOVs)
   - Index Buffer Views (IBVs) Vertex Buffer Views (VBVs).
- They are passed directly to API methods, and do not have specific heap types.
+### Root Signature
+## Resource State Barriers & Sync up
+---
 
 ***
 # Blogs for Other Graphic API
