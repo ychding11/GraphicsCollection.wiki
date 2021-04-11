@@ -1,8 +1,8 @@
 # [Metal](https://developer.apple.com/documentation/metal?language=objc)
 - Metal explicitly divides GPU work into three categories: Render, Compute and Copy. It is more fit Modern GPU arch.
 - How about state query of rendering and computing ? Is there explicit  APIs to do that ?
-- How about Geometry Shader in Metal ?
-- Metal puts Rendering into two categories: Vertex and Pixel, much like GPU Hardware does, Vertex Space and Screen Space.
+- How about Geometry Shader in Metal ? Metal suggests customers to do this job by computing shader.
+- Metal puts Rendering into two categories: Vertex and Pixel, much like modern GPU Hardware does, Vertex Space task & Screen Space task.
 - Can Metal make Compute easy to use in Rendering ? Case by Case talk.
 
 ## Resources
@@ -38,13 +38,18 @@
   - MTLTexture has a MTLBuffer object inside. We can create a texture view for buffer.
   - Create new MTLTexture Object sharing storage with different pixel format.
   - Support Buffer sharing across address space. Is that possible in D3D11 D3D12 ?
-  - Framebuffer only texture, obtained from CAMetalDrawables. It only exist in Metal. There is NO such concept in D3D. It can only be used as a render target. 
+  - **Framebuffer only texture** (obtained from CAMetalDrawables). 
+    - It only exist in Metal. There is NO such concept in D3D. 
+    - It can only be used as a render target. 
   - MTLTextureUsage determines how the resource be used: read in shader, write in shader and as render target.
-  - Read and Write for MTLTexture from CPU , **are map and unmap operation need **? 
-  - In Metal, Blit Command can do Texture Copy. In D3D11, It do this by a single API call.
-  - In Metal, Create Texture from an Image on disk is done by MTKTextureLoader. So MTKTextureLoader will be included if other framework wants to integrate Metal ?
+  - Read and Write for MTLTexture from CPU , **are map and unmap operation need** ? 
+  - In Metal, Blit Command can do Texture Copy. In D3D11, by a single API call.
+    - supported by SCG in NV hardware
+  - In Metal, Create Texture from an Image on disk is done by MTKTextureLoader. 
+    - So MTKTextureLoader is a must in Metal framework ?
+    - How about use another external lib for texture handling ?
 - 2DMultisample Texture, There are counterparts in D3D. 
-  - Is it required to resolve MSAA texture before copy it into non-MSAA texture. How does Metal resolve MSAA ? By API ? By Custom ?
+  - Is must resolve MSAA texture before copying it into non-MSAA texture. How does Metal resolve MSAA ? By API ? By Custom ?
   - IOSurface compatitable
 
 ## Metal Shading Language
